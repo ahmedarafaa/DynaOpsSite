@@ -85,7 +85,6 @@ export const FOOTER_CONTENT: FooterContent = {
           {
             label: $localize`:@@footer.contact:Contact us`,
             href: HEADER_CONTENT.cta.href,
-            newTab: true,
           },
         ],
       ],

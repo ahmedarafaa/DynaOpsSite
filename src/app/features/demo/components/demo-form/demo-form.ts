@@ -73,11 +73,6 @@ export class DemoForm {
     }
   }
 
-  // Closes the tab the CTA opened; when the browser refuses, the link's own navigation goes home.
-  protected close(): void {
-    window.close();
-  }
-
   private focusFirstInvalid(): void {
     const field = this.content().fields.find(({ id }) => this.form.controls[id].invalid);
     if (field) {
