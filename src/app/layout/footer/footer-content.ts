@@ -118,6 +118,22 @@ export const FOOTER_CONTENT: FooterContent = {
       href: CONTACT.phone && `tel:${CONTACT.phone}`,
     },
   ].filter((item) => item.href),
+  locations: [
+    {
+      id: 'eg',
+      flag: '/icons/shared/flag-eg.svg',
+      // Addresses stay in English in both locales.
+      address: '3 Abou Dawoud Al Zaheri, Al Nadi Al Ahli, Nasr City, Cairo, Unit 528.',
+      href: 'https://maps.app.goo.gl/dh2SXkzQZsoUYwga7',
+    },
+    {
+      id: 'ae',
+      flag: '/icons/shared/flag-ae.svg',
+      address:
+        'Office 103-73, RISEHUB - 103, Dubai Investment Park Second (DIP 2), Dubai, United Arab Emirates.',
+      href: 'https://maps.app.goo.gl/LRhAp1G1Agfm4uhx5',
+    },
+  ],
   tagline: $localize`:@@footer.tagline:Dynamics 365 Ops, In your hands`,
   copyright: (year) =>
     $localize`:@@footer.copyright:© ${year}:year: DynaOps365. All rights reserved.`,

@@ -52,37 +52,65 @@
         </div>
       </div>
 
-      <div class="flex flex-col items-center gap-4 lg:flex-row lg:flex-wrap lg:justify-between">
-        <div class="flex flex-col items-center gap-3 lg:flex-row">
-          <!-- Figma keeps the icon order and lays these mixed-script lines out LTR in Arabic too. -->
-          <ul role="list" dir="ltr" class="flex items-center gap-3">
-            @for (item of content.social; track item.id) {
-              <li>
-                <a
-                  [href]="item.href"
-                  [attr.aria-label]="item.label"
-                  [attr.target]="item.external ? '_blank' : null"
-                  [attr.rel]="item.external ? 'noopener' : null"
-                  class="flex rounded-sm p-4 transition-opacity hover:opacity-70 lg:p-0"
-                >
-                  <img
-                    [src]="item.icon"
-                    alt=""
-                    width="28"
-                    height="28"
-                    loading="lazy"
-                    class="size-7"
-                  />
-                </a>
-              </li>
-            }
-          </ul>
-          <p dir="auto" class="flex items-center gap-2 text-label-sm text-fg-secondary">
-            <span aria-hidden="true" class="size-1.5 rounded-full bg-success"></span>
-            {{ content.tagline }}
-          </p>
+      <!-- Stacked and centred below lg; from lg the offices drop to their own full-width row. -->
+      <div class="flex flex-col items-center gap-3 lg:flex-row lg:flex-wrap lg:gap-y-4">
+        <!-- Figma keeps the icon order and lays these mixed-script lines out LTR in Arabic too. -->
+        <ul role="list" dir="ltr" class="flex items-center gap-3">
+          @for (item of content.social; track item.id) {
+            <li>
+              <a
+                [href]="item.href"
+                [attr.aria-label]="item.label"
+                [attr.target]="item.external ? '_blank' : null"
+                [attr.rel]="item.external ? 'noopener' : null"
+                class="flex rounded-sm p-4 transition-opacity hover:opacity-70 lg:p-0"
+              >
+                <img
+                  [src]="item.icon"
+                  alt=""
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                  class="size-7"
+                />
+              </a>
+            </li>
+          }
+        </ul>
+        <ul
+          role="list"
+          class="flex w-64.5 max-w-full flex-col gap-3 lg:order-last lg:w-full lg:gap-4"
+        >
+          @for (location of content.locations; track location.id) {
+            <li class="flex items-center gap-4">
+              <img
+                [src]="location.flag"
+                alt=""
+                width="28"
+                height="21"
+                loading="lazy"
+                class="h-5.25 w-7 shrink-0"
+              />
+              <a
+                [href]="location.href"
+                target="_blank"
+                rel="noopener"
+                dir="auto"
+                class="min-w-0 rounded-sm text-label-sm text-fg-brand hover:underline"
+              >
+                {{ location.address }}
+              </a>
+            </li>
+          }
+        </ul>
+        <p dir="auto" class="flex items-center gap-2 text-label-sm text-fg-secondary">
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-success"></span>
+          {{ content.tagline }}
+        </p>
+        <!-- The margin sits on a wrapper because dir="auto" would resolve ms-auto as LTR in Arabic. -->
+        <div class="mt-1 lg:ms-auto lg:mt-0">
+          <p dir="auto" class="text-label-sm text-fg-secondary">{{ copyright }}</p>
         </div>
-        <p dir="auto" class="text-label-sm text-fg-secondary">{{ copyright }}</p>
       </div>
     </div>
 

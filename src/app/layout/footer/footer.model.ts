@@ -17,10 +17,19 @@ export interface FooterSocial {
   external?: boolean;
 }
 
+export interface FooterLocation {
+  id: string;
+  flag: string;
+  address: string;
+  // Google Maps link for the office.
+  href: string;
+}
+
 export interface FooterContent {
   logoAlt: string;
   columns: { features: FooterColumn; industries: FooterColumn; company: FooterColumn };
   social: FooterSocial[];
+  locations: FooterLocation[];
   tagline: string;
   copyright: (year: number) => string;
 }
