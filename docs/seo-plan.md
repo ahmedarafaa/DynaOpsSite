@@ -32,17 +32,18 @@ Audit date: 2026-11-04.
 
 ### 1.1 Keep the temporary URL out of Google
 
-If the temporary URL gets indexed, Google sees a second copy of your content. The project's `robots.txt` allows all crawling and its pages have no `noindex`, so the block below is what keeps the temporary URL out of search results.
+If the temporary URL gets indexed, Google sees a second copy of your content. The project's `robots.txt` allows all crawling and its pages have no `noindex`, so the host rule below is what keeps the temporary URL out of search results.
 
 **Done (confirmed 2026-11-04):**
 
-- [x] **Turned on the `X-Robots-Tag: noindex, nofollow` header.** The `SITE_NOINDEX` GitHub variable is set to `true`, so the deploy workflow runs `scripts/add-noindex-header.mjs`, which adds the header to the uploaded `.htaccess` and `web.config` only.
-- [x] **Confirmed it works.** `curl -sI https://<temporary-url>/industries/fmcg` returns `X-Robots-Tag: noindex, nofollow` on the temporary host, which runs IIS and applies `web.config`. Rerun this check if the host or the deploy workflow changes.
+- [x] **Turned on the `X-Robots-Tag: noindex, nofollow` header.** The "Noindex outside production" outbound rule in `public/web.config` sends it on every host except `dynaops365.com` and `www.dynaops365.com`. It replaced the `SITE_NOINDEX` variable and `scripts/add-noindex-header.mjs`, which are no longer used.
+- [x] **Confirmed it works.** `curl -sI https://<temporary-url>/industries/fmcg` returns `X-Robots-Tag: noindex, nofollow` on the temporary host, which runs IIS and applies `web.config`. Rerun this check after the next deploy, and whenever the host changes.
 - [x] **Served it from the root of a subdomain**, not a subfolder. The build expects `/` and `/ar/` as its base paths, so assets and links would break in a subfolder.
 
 **Keep following until launch:**
 
-- **Don't put the block in the source files** (`public/robots.txt`, `public/.htaccess`, `public/web.config` or `src/index.html`). Those files also deploy to production, and a `noindex` that reaches `dynaops365.com` would remove your site from Google.
+- **Don't add an unconditional `noindex`** to `public/robots.txt`, `public/.htaccess`, `public/web.config` or `src/index.html`. Those files also deploy to production, and a `noindex` that reaches `dynaops365.com` would remove your site from Google. The `web.config` rule is safe because it checks the host name.
+- **The rule only runs on IIS.** `public/.htaccess` has no equivalent, so an Apache host would need its own block.
 - **Don't link to the temporary URL** from WordPress or any other public page.
 
 ### 1.2 Record the current site
@@ -228,19 +229,15 @@ The target column assumes the recommendations in section 2.
 | --- | --- |
 | `/` | `/` (no redirect, same URL) |
 | `/about/` | `/about` |
-| `/contact/` | `/contact` |
+| `/contact/` | `/demo` |
 | `/blog/` | `/blog` |
 | `/services/` | `/features` |
-| `/d365-fo-license-enforcement/` | `/d365-fo-license-enforcement` |
-| `/microsoft-license-enforcement-2025/` | `/microsoft-license-enforcement-2025` |
-| `/dynamics-365-license-compliance-guide/` | `/dynamics-365-license-compliance-guide` |
-| `/dynamics-365-license-compliance-guide/dynamics-365-user-license-validation/` | Same path, no trailing slash |
-| `/dynamics-365-license-compliance-guide/what-happens-when-the-d365-grace-period-ends/` | Same path, no trailing slash |
-| `/category/uncategorized/` | `/blog` |
-| `/tag/*` (5 URLs) | `/blog` |
-| `/author/*` (2 URLs) | `/about` |
+| `/d365-fo-license-enforcement/` | `/blog/microsoft-license-enforcement-2025` |
+| `/microsoft-license-enforcement-2025/` | `/blog/microsoft-license-enforcement-2025` |
+| `/dynamics-365-license-compliance-guide/` and its child pages | `/blog/microsoft-license-enforcement-2025` |
+| `/category/*`, `/tag/*`, `/author/*` | `/blog` |
 | `/feed/`, `/comments/feed/` | `/blog` |
-| `/sitemap_index.xml` | `/sitemap.xml` |
+| `/sitemap_index.xml` and the other old sitemap files | `/sitemap.xml` |
 | `/wp-content/uploads/*` | Keep the files, or redirect important images to their new paths |
 
 Rules to follow:
@@ -251,7 +248,7 @@ Rules to follow:
 - Pages that exist only as folders are already handled by the trailing-slash rule, as long as the new page exists.
 - Keep the redirects for at least 1 year, and preferably permanently.
 
-Add the rules above the existing rewrite rules, in both server config files.
+The IIS rules are in `public/web.config`, above the trailing-slash rule, together with the `www` and HTTPS redirects for the production host. `public/.htaccess` does not have them yet; the samples below are a starting point if production runs Apache.
 
 **`public/.htaccess` (Apache):**
 
@@ -309,7 +306,8 @@ This is the day the new site replaces WordPress on `dynaops365.com`. Choose a lo
 
 - [ ] Take the final WordPress backup, and refresh the Search Console exports and URL list. Add any new URLs to the redirect map.
 - [ ] Confirm how WordPress will be removed. If the new files go into the same folder, old files such as `index.php` and its `.htaccess` may keep serving WordPress or conflict with the new rules. Check this with the host first.
-- [ ] **Delete the `SITE_NOINDEX` variable in GitHub.** If it stays, the deployment sends `noindex` from `dynaops365.com` and removes the site from Google.
+- [ ] **Confirm the production host name matches the `web.config` noindex rule.** Only `dynaops365.com` and `www.dynaops365.com` are indexable; any other name gets `noindex`. The `SITE_NOINDEX` GitHub variable is unused and can be deleted.
+- [ ] If `HTTP to HTTPS` causes a redirect loop, remove that rule from `public/web.config` and turn on the HTTPS redirect in the hosting panel instead.
 - [ ] Update the `HOST`, `USER` and `PASSWORD` secrets to the production server. Check `.github/workflows/deploy.yml` too, including its `port` and `protocol` values. The production host may also need a `server-dir` setting for its web folder.
 
 **The deployment:**
