@@ -122,15 +122,13 @@ export const FOOTER_CONTENT: FooterContent = {
     {
       id: 'eg',
       flag: '/icons/shared/flag-eg.svg',
-      // Addresses stay in English in both locales.
-      address: '3 Abou Dawoud Al Zaheri, Al Nadi Al Ahli, Nasr City, Cairo, Unit 528.',
+      address: $localize`:@@footer.location.eg:3 Abou Dawoud Al Zaheri, Al Nadi Al Ahli, Nasr City, Cairo, Unit 528.`,
       href: 'https://maps.app.goo.gl/dh2SXkzQZsoUYwga7',
     },
     {
       id: 'ae',
       flag: '/icons/shared/flag-ae.svg',
-      address:
-        'Office 103-73, RISEHUB - 103, Dubai Investment Park Second (DIP 2), Dubai, United Arab Emirates.',
+      address: $localize`:@@footer.location.ae:Office 103-73, RISEHUB - 103, Dubai Investment Park Second (DIP 2), Dubai, United Arab Emirates.`,
       href: 'https://maps.app.goo.gl/LRhAp1G1Agfm4uhx5',
     },
   ],
