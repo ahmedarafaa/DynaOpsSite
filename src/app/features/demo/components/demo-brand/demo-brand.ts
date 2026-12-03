@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 import type { DemoBrandContent } from '../../demo.model';
 
@@ -7,7 +6,6 @@ import type { DemoBrandContent } from '../../demo.model';
 @Component({
   selector: 'app-demo-brand',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
   templateUrl: './demo-brand.html',
   styleUrl: './demo-brand.css',
   host: {

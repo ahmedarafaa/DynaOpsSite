@@ -1,14 +1,12 @@
 @let c = content();
 
-<a routerLink="/" class="self-start rounded-sm">
-  <img
-    src="/icons/logo/dynaops365Logo-white.svg"
-    [alt]="c.logoAlt"
-    width="237"
-    height="44"
-    class="h-8.5 w-auto md:h-10 lg:h-11"
-  />
-</a>
+<img
+  src="/icons/logo/dynaops365Logo-white.svg"
+  [alt]="c.logoAlt"
+  width="237"
+  height="44"
+  class="h-8.5 w-auto self-start md:h-10 lg:h-11"
+/>
 
 <h1 class="pe-5 text-h2 text-fg-on-brand md:pe-10 md:text-h1 lg:pe-12 lg:text-display-md xl:pe-20">
   {{ c.title }}
