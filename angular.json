@@ -59,6 +59,12 @@
               "outputHashing": "all",
               "extractLicenses": false,
               "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ],
               "security": {
                 "allowedHosts": ["localhost", "127.0.0.1"]
               }
