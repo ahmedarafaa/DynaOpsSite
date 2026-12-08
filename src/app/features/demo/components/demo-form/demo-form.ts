@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 import { Button } from '../../../../shared/ui/button/button';
 import { DemoRequestService } from '../../services/demo-request.service';
 import type { DemoField, DemoFormContent, DemoFormStatus } from '../../demo.model';
+import { businessEmailValidator } from '../../validators/business-email.validator';
 import { normalizePhone, phoneValidator } from '../../validators/phone.validator';
 import { textLength } from '../../validators/text-length.validator';
 
@@ -38,7 +39,7 @@ export class DemoForm {
   // Rules follow the Figma handoff spec (node 10712:156256).
   protected readonly form = inject(FormBuilder).nonNullable.group({
     name: ['', textLength(2, 80)],
-    email: ['', [Validators.required, Validators.email]],
+    email: ['', [Validators.required, Validators.email, businessEmailValidator]],
     phone: ['', [Validators.required, phoneValidator]],
     company: ['', textLength(2, 100)],
     message: ['', textLength(0, 1000)],
