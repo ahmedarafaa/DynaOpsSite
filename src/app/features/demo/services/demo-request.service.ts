@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 
 import type { DemoRequest } from '../demo.model';
 
-const ENDPOINT = 'https://dynaops-001-site8.ltempurl.com/api/Lead';
+const ENDPOINT = 'https://sendemailapi.dynaops365.com/api/Lead';
 
 @Injectable({ providedIn: 'root' })
 export class DemoRequestService {

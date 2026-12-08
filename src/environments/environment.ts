@@ -2,5 +2,5 @@
 export const environment = {
   production: true,
   posthogKey: 'phc_yZt9UoJkrBTZSCnfJV7ri4Y82dCfBF5E5sgqMDm5NMqD',
-  posthogHost: 'https://eu.i.posthog.com',
+  posthogHost: 'https://us.i.posthog.com',
 };
