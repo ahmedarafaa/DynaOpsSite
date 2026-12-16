@@ -1,15 +1,24 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 
 import { environment } from '../../../environments/environment';
+import type { AnalyticsEvent, AnalyticsEventParams } from './analytics.model';
 
-// Pageviews (auto via History API), autocapture and session replay with inputs masked.
+// PostHog: pageviews (auto via History API), autocapture and session replay with inputs masked.
+// Google Tag Manager: reads the events pushed to window.dataLayer.
 @Injectable({ providedIn: 'root' })
 export class Analytics {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly document = inject(DOCUMENT);
 
   init(): void {
-    if (!this.isBrowser || !environment.posthogKey) {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    this.loadTagManager();
+
+    if (!environment.posthogKey) {
       return;
     }
 
@@ -28,5 +37,27 @@ export class Analytics {
     } else {
       load();
     }
+  }
+
+  // Events pushed before gtm.js loads wait in the array and are read once it arrives.
+  track(event: AnalyticsEvent, params: AnalyticsEventParams): void {
+    if (!this.isBrowser) {
+      return;
+    }
+    window.dataLayer ??= [];
+    window.dataLayer.push({ event, ...params });
+  }
+
+  private loadTagManager(): void {
+    if (!environment.gtmId) {
+      return;
+    }
+    window.dataLayer ??= [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+
+    const script = this.document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${environment.gtmId}`;
+    this.document.head.appendChild(script);
   }
 }

@@ -6,10 +6,11 @@ import { LanguageService } from './core/i18n/language';
 import { SeoService } from './core/seo/seo';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
+import { WhatsappButton } from './layout/whatsapp-button/whatsapp-button';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer],
+  imports: [RouterOutlet, Header, Footer, WhatsappButton],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

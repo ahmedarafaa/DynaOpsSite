@@ -1,14 +1,7 @@
 import type { MegaPanelItem } from '../../shared/ui/mega-panel/mega-panel.model';
 import { HEADER_CONTENT } from '../header/header-content';
+import { CONTACT, WHATSAPP_URL } from '../contact';
 import type { FooterLink, FooterContent } from './footer.model';
-
-// Public contact points. The phone and WhatsApp icons appear once a number (E.164) is set.
-const CONTACT = {
-  linkedin: 'https://www.linkedin.com/company/dyna-system/',
-  email: 'dyna@dyna-systems.com',
-  phone: '+201558240154',
-  whatsapp: '+201558240154',
-};
 
 function pick(items: MegaPanelItem[], ids: readonly string[]): FooterLink[] {
   return ids.flatMap((id) => {
@@ -108,7 +101,7 @@ export const FOOTER_CONTENT: FooterContent = {
       id: 'whatsapp',
       icon: '/icons/shared/whatsapp-brand.svg',
       label: $localize`:@@footer.social.whatsapp:WhatsApp`,
-      href: CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}`,
+      href: WHATSAPP_URL,
       external: true,
     },
     {

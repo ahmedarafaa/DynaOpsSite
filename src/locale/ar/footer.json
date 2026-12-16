@@ -10,6 +10,7 @@
     "footer.location.eg": "٣ شارع أبو داود الظاهري، منطقة النادي الأهلي، مدينة نصر، القاهرة، وحدة رقم ٥٢٨، مصر.",
     "footer.location.ae": "مكتب رقم 103-73، مركز رايز هب (RISEHUB - 103)، مجمع دبي للاستثمار الثاني (DIP 2)، دبي، الإمارات العربية المتحدة.",
     "footer.tagline": "Dynamics 365 Ops، بين يديك",
-    "footer.copyright": "© {$year} DynaOps365. جميع الحقوق محفوظة."
+    "footer.copyright": "© {$year} DynaOps365. جميع الحقوق محفوظة.",
+    "whatsapp.button.label": "تواصل معنا عبر واتساب"
   }
 }

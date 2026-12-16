@@ -63,6 +63,7 @@
                 [attr.aria-label]="item.label"
                 [attr.target]="item.external ? '_blank' : null"
                 [attr.rel]="item.external ? 'noopener' : null"
+                (click)="onSocialClick(item.id)"
                 class="flex rounded-sm p-4 transition-opacity hover:opacity-70 lg:p-0"
               >
                 <img
