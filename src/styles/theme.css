@@ -88,6 +88,9 @@
   --color-warning-strong: var(--warning-strong);
   --color-error: var(--status-error);
   --color-error-subtle: var(--status-error-subtle);
+
+  /* Third-party brand → bg-whatsapp */
+  --color-whatsapp: var(--whatsapp-base);
   --color-error-strong: var(--error-strong);
 
   /* Focus ring → ring-ring, outline-ring */

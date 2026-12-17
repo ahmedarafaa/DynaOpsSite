@@ -44,6 +44,9 @@
   --success-subtle: #e8f6ec;
   --success-base: #16a34a;
   --success-strong: #15803d;
+
+  /* Third-party brand: WhatsApp green for the floating chat button. Not in Figma. */
+  --whatsapp-base: #25d366;
   --warning-subtle: #fef3e0;
   --warning-base: #f59e0b;
   --warning-strong: #b45309;
