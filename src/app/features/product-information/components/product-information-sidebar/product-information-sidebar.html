@@ -3,6 +3,7 @@
 <!-- The list sticks under the header within this box, so it stops above the demo card. -->
 <div class="flex-1">
   <nav
+    #toc
     [attr.aria-label]="c.tocTitle"
     class="toc sticky top-25 flex flex-col gap-0.5 rounded-lg bg-subtle px-4 py-6"
   >
@@ -12,6 +13,7 @@
         <li>
           <a
             [href]="page() + '#' + item.id"
+            [attr.data-toc]="item.id"
             class="block rounded-badge px-3 py-2 text-label-md transition-colors"
             [class]="
               item.id === active()
