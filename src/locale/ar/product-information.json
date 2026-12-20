@@ -1,0 +1,19 @@
+{
+  "locale": "ar",
+  "translations": {
+    "product-information.title": "معلومات المنتج: نظام SFA لـ Dynamics 365 F&O",
+    "product-information.description": "المعلومات الرسمية عن DynaOps365: منصة أتمتة المبيعات الميدانية لنظام Dynamics 365 F&O وميزاتها وتكاملها مع ERP والقطاعات المستهدفة والأسئلة الشائعة.",
+    "product-information.imageDir": "/images/product-information-ar",
+    "product-information.demo": "احجز عرضًا تجريبيًا",
+    "product-information.hero.label": "معلومات المنتج",
+    "product-information.hero.title": "‏DynaOps365 | المعلومات الرسمية والدليل الشامل للمنتج",
+    "product-information.hero.description": "‏DynaOps365 هو نظام متكامل لأتمتة قوة المبيعات الميدانية (Sales Force Automation – SFA)، تم تصميمه وتطويره خصيصًا للشركات التي تستخدم Microsoft Dynamics 365 Finance & Operations (D365 F&O).",
+    "product-information.hero.updated": "آخر تحديث: ديسمبر 2026",
+    "product-information.hero.author": "بواسطة Dyna Systems",
+    "product-information.toc.title": "في هذه الصفحة",
+    "product-information.demoCard.title": "شاهد DynaOps365 أثناء العمل",
+    "product-information.demoCard.description": "ناقش متطلبات المبيعات الميدانية وDynamics 365 F&O مع فريقنا.",
+    "product-information.cta.title": "شاهد DynaOps أثناء العمل",
+    "product-information.cta.description": "اكتشف كيف يربط DynaOps عمليات مبيعاتك الميدانية مع Microsoft Dynamics 365 Finance & Operations."
+  }
+}

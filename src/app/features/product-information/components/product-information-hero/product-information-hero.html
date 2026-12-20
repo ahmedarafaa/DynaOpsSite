@@ -1,0 +1,39 @@
+@let c = content();
+
+<!-- Figma pads 144 / 112 / 104px from the top of the frame, which includes the sticky header. -->
+<div class="container-page pt-7 pb-12 md:pt-9 md:pb-16 xl:pt-16 xl:pb-24">
+  <div class="mx-auto flex max-w-300 flex-col gap-10 xl:flex-row xl:items-center xl:gap-20">
+    <div class="flex min-w-0 flex-1 flex-col items-start gap-6">
+      <p class="flex items-center gap-2 text-label-md text-fg-brand">
+        <img
+          src="/icons/product-information/book-02-brand.svg"
+          alt=""
+          width="24"
+          height="24"
+          class="size-6"
+        />
+        {{ c.label }}
+      </p>
+      <h1 class="text-h1 md:text-display-md">{{ c.title }}</h1>
+      <p class="text-body-lg text-fg-secondary">{{ c.description }}</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <span
+          class="rounded-full border border-line-subtle bg-surface px-3 py-1.5 text-label-sm text-fg-secondary"
+        >
+          {{ c.updated }}
+        </span>
+        <span class="text-label-sm text-fg-tertiary">{{ c.author }}</span>
+      </div>
+      <a appButton size="lg" [routerLink]="c.button.href">{{ c.button.label }}</a>
+    </div>
+
+    <img
+      [ngSrc]="c.image.src"
+      alt=""
+      [width]="c.image.width"
+      [height]="c.image.height"
+      priority
+      class="mx-auto h-auto w-full max-w-120 shrink-0 xl:mx-0"
+    />
+  </div>
+</div>

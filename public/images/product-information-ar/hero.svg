@@ -1,0 +1,111 @@
+<svg width="480" height="382" viewBox="0 0 480 382" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Direction=RTL">
+<circle id="Blob" cx="210" cy="192" r="160" fill="#EFF1FB"/>
+<path id="Back page" opacity="0.9" d="M79.9119 44.0589L288.347 18.4663C299.036 17.1538 308.765 24.7552 310.078 35.4445L341.764 293.507C343.076 304.196 335.475 313.925 324.785 315.238L116.351 340.83C105.662 342.143 95.9322 334.541 94.6197 323.852L62.9337 65.79C61.6212 55.1007 69.2226 45.3714 79.9119 44.0589Z" fill="white" stroke="#EDEFF2"/>
+<g id="Document" filter="url(#filter0_d_5013_59046)">
+<rect x="108" y="36" width="264" height="249" rx="20" fill="white"/>
+<rect x="108.5" y="36.5" width="263" height="248" rx="19.5" stroke="#EDEFF2"/>
+<g id="Header" clip-path="url(#clip0_5013_59046)">
+<g id="Title lines" clip-path="url(#clip1_5013_59046)">
+<rect id="Line" x="133" y="68" width="162" height="10" rx="5" fill="#DDE1E6"/>
+<rect id="Line_2" x="211" y="85" width="84" height="8" rx="4" fill="#EDEFF2"/>
+</g>
+<g id="Doc icon">
+<rect x="307" y="61" width="40" height="39" rx="10" fill="#3252CC"/>
+<rect id="Line_3" x="317" y="72" width="20" height="3" rx="1.5" fill="white"/>
+<rect id="Line_4" x="323" y="79" width="14" height="3" rx="1.5" fill="white"/>
+<rect id="Line_5" x="317" y="86" width="20" height="3" rx="1.5" fill="white"/>
+</g>
+</g>
+<rect id="Divider" x="133" y="116" width="214" height="1" fill="#EDEFF2"/>
+<g id="Rows" clip-path="url(#clip2_5013_59046)">
+<g id="Row" clip-path="url(#clip3_5013_59046)">
+<rect id="Value" x="133" y="133" width="150" height="8" rx="4" fill="#EDEFF2"/>
+<rect id="Label" x="295" y="133" width="52" height="8" rx="4" fill="#DDE1E6"/>
+</g>
+<g id="Row_2" clip-path="url(#clip4_5013_59046)">
+<rect id="Value_2" x="133" y="155" width="150" height="8" rx="4" fill="#EDEFF2"/>
+<rect id="Label_2" x="295" y="155" width="52" height="8" rx="4" fill="#DDE1E6"/>
+</g>
+<g id="Row_3" clip-path="url(#clip5_5013_59046)">
+<rect id="Value_3" x="133" y="177" width="150" height="8" rx="4" fill="#EDEFF2"/>
+<rect id="Label_3" x="295" y="177" width="52" height="8" rx="4" fill="#DDE1E6"/>
+</g>
+<g id="Row_4" clip-path="url(#clip6_5013_59046)">
+<rect id="Value_4" x="187" y="199" width="96" height="8" rx="4" fill="#EDEFF2"/>
+<rect id="Label_4" x="295" y="199" width="52" height="8" rx="4" fill="#DDE1E6"/>
+</g>
+</g>
+<rect id="Divider_2" x="133" y="223" width="214" height="1" fill="#EDEFF2"/>
+<g id="Tags" clip-path="url(#clip7_5013_59046)">
+<rect id="Tag" x="231" y="240" width="64" height="20" rx="10" fill="#EFF1FB"/>
+<rect id="Tag_2" x="303" y="240" width="44" height="20" rx="10" fill="#EDEFF2"/>
+</g>
+</g>
+<g id="Check badge" filter="url(#filter1_d_5013_59046)">
+<rect x="82" y="16" width="64" height="64" rx="32" fill="#3252CC"/>
+<g id="Check">
+<path id="Vector" d="M105.834 48.5833L111.084 53.8333L122.167 42.75" stroke-width="2.91667" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<g id="Status pill" filter="url(#filter2_d_5013_59046)">
+<rect x="310" y="302" width="118" height="30" rx="15" fill="white"/>
+<rect x="310.5" y="302.5" width="117" height="29" rx="14.5" stroke="#EDEFF2"/>
+<rect id="Line_6" x="325" y="313" width="72" height="8" rx="4" fill="#DDE1E6"/>
+<circle id="Dot" cx="409" cy="317" r="4" fill="#3252CC"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_5013_59046" x="84" y="20" width="312" height="297" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0392157 0 0 0 0 0.0431373 0 0 0 0 0.0509804 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5013_59046"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5013_59046" result="shape"/>
+</filter>
+<filter id="filter1_d_5013_59046" x="58" y="0" width="112" height="112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0392157 0 0 0 0 0.0431373 0 0 0 0 0.0509804 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5013_59046"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5013_59046" result="shape"/>
+</filter>
+<filter id="filter2_d_5013_59046" x="286" y="286" width="166" height="78" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0392157 0 0 0 0 0.0431373 0 0 0 0 0.0509804 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5013_59046"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5013_59046" result="shape"/>
+</filter>
+<clipPath id="clip0_5013_59046">
+<rect width="214" height="39" fill="white" transform="translate(133 61)"/>
+</clipPath>
+<clipPath id="clip1_5013_59046">
+<rect width="162" height="25" fill="white" transform="translate(133 68)"/>
+</clipPath>
+<clipPath id="clip2_5013_59046">
+<rect width="214" height="74" fill="white" transform="translate(133 133)"/>
+</clipPath>
+<clipPath id="clip3_5013_59046">
+<rect width="214" height="8" fill="white" transform="translate(133 133)"/>
+</clipPath>
+<clipPath id="clip4_5013_59046">
+<rect width="214" height="8" fill="white" transform="translate(133 155)"/>
+</clipPath>
+<clipPath id="clip5_5013_59046">
+<rect width="214" height="8" fill="white" transform="translate(133 177)"/>
+</clipPath>
+<clipPath id="clip6_5013_59046">
+<rect width="214" height="8" fill="white" transform="translate(133 199)"/>
+</clipPath>
+<clipPath id="clip7_5013_59046">
+<rect width="116" height="20" fill="white" transform="translate(231 240)"/>
+</clipPath>
+</defs>
+</svg>

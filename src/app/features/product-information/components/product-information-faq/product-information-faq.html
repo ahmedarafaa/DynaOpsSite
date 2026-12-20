@@ -1,0 +1,48 @@
+@for (item of items(); track $index; let i = $index) {
+  @if (i > 0) {
+    <hr class="border-line-subtle" />
+  }
+  <div
+    class="relative rounded-md bg-surface p-4 transition-colors duration-300"
+    [class.hover:bg-canvas]="open() !== i"
+  >
+    <h3>
+      <!-- Closed rows stretch the button over the whole row, so any click inside opens it. -->
+      <button
+        type="button"
+        class="flex w-full cursor-pointer items-center gap-4 text-start text-h4 transition-colors"
+        [class]="
+          open() === i
+            ? 'text-fg-brand'
+            : 'font-medium before:absolute before:inset-0 before:rounded-md'
+        "
+        [attr.aria-expanded]="open() === i"
+        [attr.aria-controls]="'product-information-faq-' + i"
+        (click)="toggle(i)"
+      >
+        <span class="flex-1">{{ item.question }}</span>
+        <img
+          [src]="
+            open() === i
+              ? '/icons/landing-page/remove-01-brand.svg'
+              : '/icons/landing-page/add-01-tertiary.svg'
+          "
+          alt=""
+          width="20"
+          height="20"
+          class="size-5 shrink-0"
+        />
+      </button>
+    </h3>
+    <div
+      class="reveal"
+      [id]="'product-information-faq-' + i"
+      [class.reveal-open]="open() === i"
+      [attr.inert]="open() === i ? null : ''"
+    >
+      <div>
+        <p class="pt-4 text-body-md text-fg-secondary">{{ item.answer }}</p>
+      </div>
+    </div>
+  </div>
+}

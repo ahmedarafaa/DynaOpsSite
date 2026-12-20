@@ -26,8 +26,12 @@ export interface FooterLocation {
 }
 
 export interface FooterContent {
-  logoAlt: string;
-  columns: { features: FooterColumn; industries: FooterColumn; company: FooterColumn };
+  columns: {
+    features: FooterColumn;
+    industries: FooterColumn;
+    company: FooterColumn;
+    resources: FooterColumn;
+  };
   social: FooterSocial[];
   locations: FooterLocation[];
   tagline: string;

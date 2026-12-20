@@ -22,33 +22,28 @@
     }
 
     <div class="flex w-full max-w-300 flex-col gap-6">
-      <!-- Logo and columns hug their content and spread out, so the last column ends at the section edge. -->
+      <!-- Columns hug their content and spread out, so the last column ends at the section edge. -->
       <div class="flex items-start justify-between gap-6">
-        <a routerLink="/" class="hidden shrink-0 rounded-sm xl:block">
-          <img
-            src="/icons/logo/dynaops365Logo.svg"
-            [alt]="content.logoAlt"
-            width="253"
-            height="52"
-            loading="lazy"
-            class="h-[52px] w-[253px]"
-          />
-        </a>
-
         <ng-container
           [ngTemplateOutlet]="column"
           [ngTemplateOutletContext]="{ $implicit: content.columns.features }"
         />
-        <!-- Industries and Company share one column on mobile and split from md up. -->
+        <!-- Phones stack Industries, Company and Resources; tablets split off Industries; lg splits all four. -->
         <div class="flex flex-col gap-6 md:contents">
           <ng-container
             [ngTemplateOutlet]="column"
             [ngTemplateOutletContext]="{ $implicit: content.columns.industries }"
           />
-          <ng-container
-            [ngTemplateOutlet]="column"
-            [ngTemplateOutletContext]="{ $implicit: content.columns.company }"
-          />
+          <div class="flex flex-col gap-6 lg:contents">
+            <ng-container
+              [ngTemplateOutlet]="column"
+              [ngTemplateOutletContext]="{ $implicit: content.columns.company }"
+            />
+            <ng-container
+              [ngTemplateOutlet]="column"
+              [ngTemplateOutletContext]="{ $implicit: content.columns.resources }"
+            />
+          </div>
         </div>
       </div>
 

@@ -1,0 +1,43 @@
+@let c = content();
+
+<nav
+  [attr.aria-label]="c.tocTitle"
+  class="toc flex flex-col gap-0.5 rounded-lg bg-subtle px-4 py-6"
+>
+  <p class="mb-2 text-eyebrow text-fg-tertiary">{{ c.tocTitle }}</p>
+  <ul role="list" class="flex flex-col gap-0.5">
+    @for (item of items(); track item.id) {
+      <li>
+        <a
+          [href]="page() + '#' + item.id"
+          class="block rounded-badge px-3 py-2 text-label-md transition-colors"
+          [class]="
+            item.id === active()
+              ? 'bg-brand-subtle text-fg-brand'
+              : 'text-fg-secondary hover:text-fg-brand'
+          "
+          [attr.aria-current]="item.id === active() ? 'location' : null"
+          (click)="go($event, item.id)"
+        >
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<div class="flex flex-col items-start gap-3 rounded-lg bg-brand p-6">
+  <p class="text-h4 text-fg-inverse">{{ c.demo.title }}</p>
+  <p class="text-body-sm text-fg-on-brand">{{ c.demo.description }}</p>
+  <a
+    appButton
+    variant="secondary"
+    icon="/icons/shared/arrow-right-02.svg"
+    iconHover="/icons/shared/arrow-right-02-brand.svg"
+    directionalIcon
+    class="mt-1"
+    [routerLink]="c.demo.button.href"
+  >
+    {{ c.demo.button.label }}
+  </a>
+</div>

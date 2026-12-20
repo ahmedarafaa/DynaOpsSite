@@ -25,7 +25,6 @@ const INDUSTRIES = HEADER_CONTENT.panels['industries'].items;
 
 // Labels and routes come from the header so the two menus cannot drift apart.
 export const FOOTER_CONTENT: FooterContent = {
-  logoAlt: HEADER_CONTENT.logoAlt,
   columns: {
     features: {
       title: tab('features').label,
@@ -74,10 +73,21 @@ export const FOOTER_CONTENT: FooterContent = {
         [
           tab('integration'),
           tab('about'),
-          tab('blog'),
           {
             label: $localize`:@@footer.contact:Contact us`,
             href: HEADER_CONTENT.cta.href,
+          },
+        ],
+      ],
+    },
+    resources: {
+      title: $localize`:@@footer.resources:Resources`,
+      lists: [
+        [
+          tab('blog'),
+          {
+            label: $localize`:@@footer.productInformation:Product Information`,
+            href: '/product-information',
           },
         ],
       ],

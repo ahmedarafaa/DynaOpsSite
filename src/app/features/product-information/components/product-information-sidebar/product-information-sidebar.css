@@ -1,0 +1,6 @@
+/* The list scrolls on its own when the sidebar is taller than the viewport, so the demo card stays reachable. */
+.toc {
+  /* Header offset, the demo card and the gap between them: about 22rem. */
+  max-height: calc(100dvh - 22rem);
+  overflow-y: auto;
+}
