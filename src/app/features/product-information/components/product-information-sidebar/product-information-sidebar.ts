@@ -21,7 +21,7 @@ import type {
 // A section counts as current once its top passes this line, just under the sticky header (px).
 const SPY_LINE = 120;
 
-// "On this page" list with scroll-spy, and the demo card under it.
+// Sticky "On this page" list with scroll-spy, and the demo card at the end of the column.
 @Component({
   selector: 'app-product-information-sidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
