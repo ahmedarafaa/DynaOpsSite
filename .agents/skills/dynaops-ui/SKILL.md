@@ -1,6 +1,6 @@
 ---
 name: dynaops-ui
-description: Styling conventions for the DynaOps365 website in this repo - the Figma-derived Tailwind v4 tokens, type-role utilities, component recipes and English/Arabic switching. Use this whenever you create or edit any Angular component, page, section, layout or template in this project, convert a Figma frame or Dev Mode snippet into code, pick colours, spacing, typography, radii or shadows, add buttons, inputs, badges or cards, or touch RTL/Arabic layout. Load it even when the request never mentions styling, such as "build the hero", "add a pricing section" or "make a contact form", because every visual decision here must go through the token system.
+description: Styling conventions for the DynaOps365 website in this repo - the Figma-derived Tailwind v4 tokens, type-role utilities, component recipes and English/Arabic switching. Use this whenever you create or edit any Angular component, page, section, layout or template in this project, convert a Figma frame or Dev Mode snippet into code, pick colours, spacing, typography, radii or shadows, add buttons, inputs, badges or cards, or touch RTL/Arabic layout. Load it even when the request never mentions styling, such as "build the hero", "add a pricing section", "make a contact form" or "add a new blog post", because every visual decision here must go through the token system.
 license: MIT
 metadata:
   author: Dyna Systems
@@ -104,6 +104,34 @@ the outline with its own border treatment.
 | Dropdowns, popovers | `rounded-lg` | `shadow-md` |
 | Modals, dialogs | `rounded-xl` | `shadow-lg` |
 | Pills, avatars, badges | `rounded-full` | none |
+
+## Blog article pages
+
+Every blog post renders through the shared `features/blog/components/blog-article-hero` and
+`blog-article-body`. Fix the shared component when a post needs something; never restyle one post.
+
+**The cover is 400px tall, even when the Figma frame draws it at 300.** Use
+`width="838" height="400"` with `priority`, `w-full object-cover md:h-100` and `rounded-cover-lg`.
+Covers are exported at 838×400 (the `dynaops365-blog-covers` skill already makes them that size).
+
+**The article body matches the AI Information page** (`features/ai-information/components/ai-information-body`),
+not the article's own Figma frame. Read that component before building and copy its treatment:
+
+| Element | Classes |
+| --- | --- |
+| Section stack | `flex flex-col gap-12 md:gap-14 xl:gap-18`; each section `flex flex-col gap-5` |
+| Section heading (`h2`) | `text-h3 md:text-h2` |
+| Subheading (`h3`) | `text-h4 md:text-h3`, `mt-7` when it is not first in its section |
+| Topic (`h4`) | `text-h4` |
+| Paragraph and list item | `text-body-md text-fg-secondary` |
+| Small grey line (source, translation, last updated) | `text-caption text-fg-tertiary` |
+| List | `gap-2.5`, brand-dot bullet (`size-1.5 rounded-full bg-brand`) in an `h-6` box, not `list-disc` |
+| Link | `rounded-sm text-fg-brand hover:underline`; external links get `target="_blank" rel="noopener"` |
+| Table | wrapper `overflow-hidden rounded-table border border-line-subtle bg-surface`; `text-body-sm`; header row `bg-subtle text-label-md font-semibold`, cells `py-3.5 ps-5 pe-6`; rows `border-t border-line-subtle`; first column `text-label-md font-semibold`, values `text-fg-secondary` |
+
+Two-column tables stack each label over its value on phones, as the AI Information table does.
+Tables with three or more columns keep that look but sit in an `overflow-x-auto` wrapper with a
+minimum width, so they scroll sideways on phones instead of squeezing.
 
 ## Converting Figma Dev Mode output
 

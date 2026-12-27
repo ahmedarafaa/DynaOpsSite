@@ -1,10 +1,10 @@
-<!-- Figma column: 750px. -->
+<!-- Figma column: 750px. Type, lists and tables follow the AI Information body. -->
 <div class="container-page">
-  <div class="mx-auto flex w-full max-w-187.5 flex-col gap-12">
+  <div class="mx-auto flex w-full max-w-187.5 flex-col gap-12 md:gap-14 xl:gap-18">
     @for (section of sections(); track $index) {
-      <section class="flex flex-col gap-6">
+      <section class="flex flex-col gap-5">
         @if (section.title; as title) {
-          <h2 class="text-h2 md:text-h1">{{ title }}</h2>
+          <h2 class="text-h3 md:text-h2">{{ title }}</h2>
         }
         @for (block of section.blocks; track $index) {
           @switch (block.kind) {
@@ -13,9 +13,14 @@
               <p class="text-body-md text-fg-secondary"><ng-container [ngTemplateOutlet]="runs" [ngTemplateOutletContext]="{ $implicit: block.content }" /></p>
             }
             @case ('list') {
-              <ul class="flex list-disc flex-col gap-5.5 ps-6 text-body-md text-fg-secondary">
+              <ul role="list" class="flex flex-col gap-2.5">
                 @for (item of block.items; track $index) {
-                  <li>{{ item }}</li>
+                  <li class="flex gap-3 text-body-md text-fg-secondary">
+                    <span aria-hidden="true" class="flex h-6 shrink-0 items-center">
+                      <span class="size-1.5 rounded-full bg-brand"></span>
+                    </span>
+                    <span class="min-w-0 flex-1">{{ item }}</span>
+                  </li>
                 }
               </ul>
             }
@@ -28,24 +33,24 @@
               </blockquote>
             }
             @case ('table') {
-              <!-- Scrolls sideways on phones instead of squeezing the three columns. -->
-              <div class="overflow-x-auto">
-                <table
-                  class="w-full min-w-150 table-fixed border-collapse text-h4 font-medium text-table-ink"
-                >
+              <!-- Three or more columns scroll sideways on phones instead of squeezing. -->
+              <div class="overflow-x-auto rounded-table border border-line-subtle bg-surface">
+                <table class="w-full min-w-150 border-collapse text-body-sm">
                   <thead>
-                    <tr>
+                    <tr class="bg-subtle text-label-md font-semibold">
                       @for (cell of block.head; track $index) {
-                        <th class="border border-table-ink p-2.5 font-semibold">{{ cell }}</th>
+                        <th scope="col" class="py-3.5 pe-6 text-start first:ps-5 last:pe-5">
+                          {{ cell }}
+                        </th>
                       }
                     </tr>
                   </thead>
                   <tbody>
                     @for (row of block.rows; track $index) {
-                      <tr>
-                        @for (cell of row; track $index) {
+                      <tr class="border-t border-line-subtle">
+                        @for (cell of row; track $index; let first = $first) {
                           <!-- prettier-ignore -->
-                          <td class="border border-table-ink p-2.5 text-start"><ng-container [ngTemplateOutlet]="runs" [ngTemplateOutletContext]="{ $implicit: cell }" /></td>
+                          <td class="py-3.5 pe-6 text-start align-top first:ps-5 last:pe-5" [class.text-label-md]="first" [class.font-semibold]="first" [class.text-fg-secondary]="!first"><ng-container [ngTemplateOutlet]="runs" [ngTemplateOutletContext]="{ $implicit: cell }" /></td>
                         }
                       </tr>
                     }

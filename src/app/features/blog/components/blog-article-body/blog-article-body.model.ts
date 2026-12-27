@@ -21,7 +21,7 @@ export interface BlogArticleQuote {
 export interface BlogArticleTable {
   kind: 'table';
   head: string[];
-  // Rows of cells; cells are medium weight, `strong` runs bold.
+  // Rows of cells; the first cell is the semibold row label, `strong` runs are bold.
   rows: BlogArticleInline[][][];
 }
 
