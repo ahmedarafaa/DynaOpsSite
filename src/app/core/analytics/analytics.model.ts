@@ -1,4 +1,4 @@
-export type AnalyticsEvent = 'whatsapp_click';
+export type AnalyticsEvent = 'whatsapp_click' | 'phone_click';
 
 export type ClickLocation = 'floating_button' | 'footer';
 

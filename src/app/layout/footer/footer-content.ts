@@ -1,6 +1,6 @@
 import type { MegaPanelItem } from '../../shared/ui/mega-panel/mega-panel.model';
 import { HEADER_CONTENT } from '../header/header-content';
-import { CONTACT, WHATSAPP_URL } from '../contact';
+import { CONTACT, PHONE_URL, WHATSAPP_URL } from '../contact';
 import type { FooterLink, FooterContent } from './footer.model';
 
 function pick(items: MegaPanelItem[], ids: readonly string[]): FooterLink[] {
@@ -118,7 +118,7 @@ export const FOOTER_CONTENT: FooterContent = {
       id: 'phone',
       icon: '/icons/shared/call-02-brand.svg',
       label: $localize`:@@footer.social.phone:Call us`,
-      href: CONTACT.phone && `tel:${CONTACT.phone}`,
+      href: PHONE_URL,
     },
   ].filter((item) => item.href),
   locations: [

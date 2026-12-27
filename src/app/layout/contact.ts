@@ -8,3 +8,5 @@ export const CONTACT = {
 
 export const WHATSAPP_URL =
   CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}`;
+
+export const PHONE_URL = CONTACT.phone && `tel:${CONTACT.phone}`;
