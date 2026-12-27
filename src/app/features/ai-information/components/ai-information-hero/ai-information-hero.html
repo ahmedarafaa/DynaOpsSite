@@ -15,7 +15,14 @@
         {{ c.label }}
       </p>
       <h1 class="text-h1 md:text-display-md">{{ c.title }}</h1>
-      <p class="text-body-lg text-fg-secondary">{{ c.description }}</p>
+      <p class="text-body-lg text-fg-secondary">
+        {{ c.description }}
+        {{ c.demo.lead }}
+        <a [routerLink]="c.demo.href" class="rounded-sm text-fg-brand hover:underline">{{
+          c.demo.label
+        }}</a
+        >.
+      </p>
       <div class="flex flex-wrap items-center gap-4">
         <span
           class="rounded-full border border-line-subtle bg-surface px-3 py-1.5 text-label-sm text-fg-secondary"

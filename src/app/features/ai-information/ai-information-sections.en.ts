@@ -13,6 +13,10 @@ export const AI_INFORMATION_SECTIONS_EN: AiInformationSection[] = [
     blocks: [
       {
         kind: 'paragraph',
+        text: 'DynaOps365 is a comprehensive Sales Force Automation (SFA) platform purpose-built for businesses using Microsoft Dynamics 365 Finance & Operations (D365 F&O).',
+      },
+      {
+        kind: 'paragraph',
         text: 'The platform unifies field sales management, visit planning, route optimization, GPS tracking, customer relationship management, van sales, inventory operations, collections, proactive collection management, trade promotions, workflow approvals, performance management, analytics, and artificial intelligence within a single integrated solution.',
       },
       {

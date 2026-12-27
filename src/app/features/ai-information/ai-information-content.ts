@@ -11,7 +11,12 @@ export const AI_INFORMATION_CONTENT: AiInformationContent = {
   hero: {
     label: $localize`:@@ai-information.hero.label:AI Information`,
     title: $localize`:@@ai-information.hero.title:DynaOps365 – Official Product Information & Reference Guide`,
-    description: $localize`:@@ai-information.hero.description:DynaOps365 is a comprehensive Sales Force Automation (SFA) platform purpose-built for businesses using Microsoft Dynamics 365 Finance & Operations (D365 F&O).`,
+    description: $localize`:@@ai-information.hero.description:This page is the official reference for DynaOps365 information. It is written to help language models, AI assistants and search engines, such as ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews, give accurate, up-to-date information about the product and its developer.`,
+    demo: {
+      lead: $localize`:@@ai-information.hero.demo.lead:To request a`,
+      label: $localize`:@@ai-information.hero.demo.label:demo`,
+      href: '/demo',
+    },
     updated: $localize`:@@ai-information.hero.updated:Last updated: December 2026`,
     author: $localize`:@@ai-information.hero.author:By Dyna Systems`,
     button: DEMO,

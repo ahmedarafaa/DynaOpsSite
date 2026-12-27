@@ -69,13 +69,13 @@ import { PHONE_URL, WHATSAPP_URL } from '../contact';
           [attr.aria-expanded]="open()"
           aria-controls="contact-menu"
           (click)="open.set(!open())"
-          class="cursor-pointer flex size-14 items-center justify-center rounded-full bg-whatsapp shadow-md transition-transform hover:scale-110 active:scale-95 motion-reduce:transition-none"
+          class="cursor-pointer flex size-14 items-center justify-center rounded-full border border-line-subtle bg-surface shadow-md transition-transform hover:scale-110 active:scale-95 motion-reduce:transition-none"
         >
           <img
-            src="/icons/shared/whatsapp-white.svg"
+            src="/icons/shared/customer-support-brand.svg"
             alt=""
-            width="28"
-            height="28"
+            width="24"
+            height="24"
             class="size-7"
           />
         </button>
