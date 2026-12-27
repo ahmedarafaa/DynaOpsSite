@@ -1,11 +1,11 @@
 import { CONTACT } from '../../layout/contact';
-import type { ProductInformationSection } from './components/product-information-body/product-information-body.model';
+import type { AiInformationSection } from './components/ai-information-body/ai-information-body.model';
 
 const PRODUCT_SITE = 'https://dynaops365.com';
 const COMPANY_SITE = 'https://www.dyna-systems.com';
 const PHONE = '+20 155 824 0154';
 
-export const PRODUCT_INFORMATION_SECTIONS_EN: ProductInformationSection[] = [
+export const AI_INFORMATION_SECTIONS_EN: AiInformationSection[] = [
   {
     id: 'about',
     nav: 'About DynaOps365',

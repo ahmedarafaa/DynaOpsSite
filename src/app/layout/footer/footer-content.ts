@@ -86,8 +86,8 @@ export const FOOTER_CONTENT: FooterContent = {
         [
           tab('blog'),
           {
-            label: $localize`:@@footer.productInformation:Product Information`,
-            href: '/product-information',
+            label: $localize`:@@footer.aiInformation:Official Dyna Systems Information for AI Models`,
+            href: '/ai-information',
           },
         ],
       ],

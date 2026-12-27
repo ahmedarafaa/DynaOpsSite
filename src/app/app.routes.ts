@@ -34,8 +34,8 @@ import { DEMO_SEO } from './features/demo/demo-seo';
 import { HOME_SEO } from './features/home/home-seo';
 import { INTEGRATION_SEO } from './features/integration/integration-seo';
 import { NOT_FOUND_CONTENT } from './features/not-found/not-found-content';
-import { PRODUCT_INFORMATION_SEO } from './features/product-information/product-information-seo';
-import { productInformationSectionsResolver } from './features/product-information/product-information-sections.resolver';
+import { AI_INFORMATION_SEO } from './features/ai-information/ai-information-seo';
+import { aiInformationSectionsResolver } from './features/ai-information/ai-information-sections.resolver';
 
 // Pages are registered once; each language build serves them under its own base href.
 // Every public page also needs a Prerender entry in app.routes.server.ts.
@@ -278,14 +278,12 @@ export const routes: Routes = [
     data: { seo: { description: DEMO_SEO.description } satisfies RouteSeo },
   },
   {
-    path: 'product-information',
+    path: 'ai-information',
     loadComponent: () =>
-      import('./features/product-information/product-information').then(
-        (m) => m.ProductInformation,
-      ),
-    resolve: { sections: productInformationSectionsResolver },
-    title: PRODUCT_INFORMATION_SEO.title,
-    data: { seo: { description: PRODUCT_INFORMATION_SEO.description } satisfies RouteSeo },
+      import('./features/ai-information/ai-information').then((m) => m.AiInformation),
+    resolve: { sections: aiInformationSectionsResolver },
+    title: AI_INFORMATION_SEO.title,
+    data: { seo: { description: AI_INFORMATION_SEO.description } satisfies RouteSeo },
   },
   {
     path: 'blog',

@@ -6,6 +6,9 @@ DirectorySlash Off
 
 RewriteEngine On
 
+# Renamed page: /product-information -> /ai-information
+RewriteRule ^(ar/)?product-information/?$ /$1ai-information [R=301,L]
+
 # /industries/fmcg/ -> /industries/fmcg
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.+)/$ /$1 [R=301,L]

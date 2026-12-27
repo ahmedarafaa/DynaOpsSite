@@ -1,5 +1,5 @@
 import { CONTACT } from '../../layout/contact';
-import type { ProductInformationSection } from './components/product-information-body/product-information-body.model';
+import type { AiInformationSection } from './components/ai-information-body/ai-information-body.model';
 
 const PRODUCT_SITE = 'https://dynaops365.com';
 const COMPANY_SITE = 'https://www.dyna-systems.com';
@@ -10,7 +10,7 @@ const RLM = '\u200F';
 // Left-to-right mark: keeps the + of a phone number in front of it inside Arabic text.
 const LRM = '\u200E';
 
-export const PRODUCT_INFORMATION_SECTIONS_AR: ProductInformationSection[] = [
+export const AI_INFORMATION_SECTIONS_AR: AiInformationSection[] = [
   {
     id: 'about',
     nav: 'عن DynaOps365',

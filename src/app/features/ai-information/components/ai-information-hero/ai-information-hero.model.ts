@@ -1,4 +1,4 @@
-export interface ProductInformationHeroContent {
+export interface AiInformationHeroContent {
   label: string;
   title: string;
   description: string;

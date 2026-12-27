@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 
-import type { ProductInformationFaqItem } from './product-information-faq.model';
+import type { AiInformationFaqItem } from './ai-information-faq.model';
 
 // Single-open accordion; Figma opens the first question.
 @Component({
-  selector: 'app-product-information-faq',
+  selector: 'app-ai-information-faq',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './product-information-faq.html',
+  templateUrl: './ai-information-faq.html',
   host: { class: 'flex flex-col' },
 })
-export class ProductInformationFaq {
-  readonly items = input.required<ProductInformationFaqItem[]>();
+export class AiInformationFaq {
+  readonly items = input.required<AiInformationFaqItem[]>();
 
   protected readonly open = signal<number | null>(0);
 

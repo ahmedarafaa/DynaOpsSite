@@ -15,35 +15,33 @@ import { StructuredDataService } from '../../core/seo/structured-data';
 import { FooterCta } from '../../layout/footer/footer-cta.directive';
 import { Button } from '../../shared/ui/button/button';
 import { CtaContainer } from '../../shared/ui/cta-container/cta-container';
-import { ProductInformationBody } from './components/product-information-body/product-information-body';
-import type { ProductInformationSection } from './components/product-information-body/product-information-body.model';
-import { ProductInformationHero } from './components/product-information-hero/product-information-hero';
-import { ProductInformationSidebar } from './components/product-information-sidebar/product-information-sidebar';
-import { PRODUCT_INFORMATION_CONTENT } from './product-information-content';
+import { AiInformationBody } from './components/ai-information-body/ai-information-body';
+import type { AiInformationSection } from './components/ai-information-body/ai-information-body.model';
+import { AiInformationHero } from './components/ai-information-hero/ai-information-hero';
+import { AiInformationSidebar } from './components/ai-information-sidebar/ai-information-sidebar';
+import { AI_INFORMATION_CONTENT } from './ai-information-content';
 
 // The official product reference: hero, sticky "On this page" sidebar from lg, the numbered sections, footer CTA.
 @Component({
-  selector: 'app-product-information',
+  selector: 'app-ai-information',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    ProductInformationHero,
-    ProductInformationSidebar,
-    ProductInformationBody,
+    AiInformationHero,
+    AiInformationSidebar,
+    AiInformationBody,
     FooterCta,
     CtaContainer,
     Button,
   ],
-  templateUrl: './product-information.html',
+  templateUrl: './ai-information.html',
   host: { class: 'block' },
 })
-export class ProductInformation {
-  protected readonly content = PRODUCT_INFORMATION_CONTENT;
+export class AiInformation {
+  protected readonly content = AI_INFORMATION_CONTENT;
 
   protected readonly sections = toSignal(
-    inject(ActivatedRoute).data.pipe(
-      map((data) => data['sections'] as ProductInformationSection[]),
-    ),
+    inject(ActivatedRoute).data.pipe(map((data) => data['sections'] as AiInformationSection[])),
     { requireSync: true },
   );
 

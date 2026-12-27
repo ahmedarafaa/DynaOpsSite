@@ -3,15 +3,15 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Button } from '../../../../shared/ui/button/button';
-import type { ProductInformationHeroContent } from './product-information-hero.model';
+import type { AiInformationHeroContent } from './ai-information-hero.model';
 
 @Component({
-  selector: 'app-product-information-hero',
+  selector: 'app-ai-information-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgOptimizedImage, RouterLink, Button],
-  templateUrl: './product-information-hero.html',
+  templateUrl: './ai-information-hero.html',
   host: { class: 'block bg-subtle' },
 })
-export class ProductInformationHero {
-  readonly content = input.required<ProductInformationHeroContent>();
+export class AiInformationHero {
+  readonly content = input.required<AiInformationHeroContent>();
 }

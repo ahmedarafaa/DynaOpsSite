@@ -1,9 +1,9 @@
-export interface ProductInformationTocItem {
+export interface AiInformationTocItem {
   id: string;
   label: string;
 }
 
-export interface ProductInformationSidebarContent {
+export interface AiInformationSidebarContent {
   tocTitle: string;
   demo: { title: string; description: string; button: { label: string; href: string } };
 }

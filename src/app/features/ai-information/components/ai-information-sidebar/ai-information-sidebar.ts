@@ -16,9 +16,9 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../../../core/i18n/language';
 import { Button } from '../../../../shared/ui/button/button';
 import type {
-  ProductInformationSidebarContent,
-  ProductInformationTocItem,
-} from './product-information-sidebar.model';
+  AiInformationSidebarContent,
+  AiInformationTocItem,
+} from './ai-information-sidebar.model';
 
 // A section counts as current once its top passes this line, just under the sticky header (px).
 const SPY_LINE = 120;
@@ -27,15 +27,15 @@ const REVEAL_MARGIN = 24;
 
 // Sticky "On this page" list with scroll-spy, and the demo card at the end of the column.
 @Component({
-  selector: 'app-product-information-sidebar',
+  selector: 'app-ai-information-sidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, Button],
-  templateUrl: './product-information-sidebar.html',
-  styleUrl: './product-information-sidebar.css',
+  templateUrl: './ai-information-sidebar.html',
+  styleUrl: './ai-information-sidebar.css',
 })
-export class ProductInformationSidebar {
-  readonly content = input.required<ProductInformationSidebarContent>();
-  readonly items = input.required<ProductInformationTocItem[]>();
+export class AiInformationSidebar {
+  readonly content = input.required<AiInformationSidebarContent>();
+  readonly items = input.required<AiInformationTocItem[]>();
 
   private readonly document = inject(DOCUMENT);
   private readonly language = inject(LanguageService);
