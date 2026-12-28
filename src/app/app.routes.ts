@@ -36,6 +36,7 @@ import { INTEGRATION_SEO } from './features/integration/integration-seo';
 import { NOT_FOUND_CONTENT } from './features/not-found/not-found-content';
 import { AI_INFORMATION_SEO } from './features/ai-information/ai-information-seo';
 import { aiInformationSectionsResolver } from './features/ai-information/ai-information-sections.resolver';
+import { SFA_D365_SEO } from './features/blog/sfa-and-microsoft-dynamics-365-finance-and-operations/sfa-and-microsoft-dynamics-365-finance-and-operations-seo';
 
 // Pages are registered once; each language build serves them under its own base href.
 // Every public page also needs a Prerender entry in app.routes.server.ts.
@@ -304,6 +305,22 @@ export const routes: Routes = [
         type: 'article',
         image: '/images/blog/license-enforcement-2025-cover.webp',
         imageAlt: LICENSE_ENFORCEMENT_2025_SEO.title,
+      } satisfies RouteSeo,
+    },
+  },
+  {
+    path: 'blog/sfa-and-microsoft-dynamics-365-finance-and-operations',
+    loadComponent: () =>
+      import('./features/blog/sfa-and-microsoft-dynamics-365-finance-and-operations/sfa-and-microsoft-dynamics-365-finance-and-operations').then(
+        (m) => m.SfaAndMicrosoftDynamics365FinanceAndOperations,
+      ),
+    title: SFA_D365_SEO.title,
+    data: {
+      seo: {
+        description: SFA_D365_SEO.description,
+        type: 'article',
+        image: '/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp',
+        imageAlt: SFA_D365_SEO.title,
       } satisfies RouteSeo,
     },
   },

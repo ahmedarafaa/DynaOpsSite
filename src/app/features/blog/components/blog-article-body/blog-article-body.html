@@ -58,6 +58,23 @@
                 </table>
               </div>
             }
+            @case ('image') {
+              <figure class="flex flex-col gap-3">
+                <img
+                  [src]="block.src"
+                  [alt]="block.alt"
+                  class="h-auto w-full rounded-lg"
+                  loading="lazy"
+                />
+
+                @if (block.caption; as caption) {
+                  <figcaption class="text-center text-body-sm text-fg-tertiary">
+                    {{ caption }}
+                  </figcaption>
+                }
+              </figure>
+            }
+      
           }
         }
       </section>
@@ -67,6 +84,22 @@
 
 <!-- Inline runs on one line, so no space is rendered between them. -->
 <ng-template #runs let-runs>
-  <!-- prettier-ignore -->
-  @for (run of runs; track $index) {@switch (kind(run)) {@case ('strong') {<strong class="font-semibold">{{ text(run) }}</strong>}@case ('muted') {<span class="text-fg-tertiary">{{ text(run) }}</span>}@default {<ng-container>{{ text(run) }}</ng-container>}}}
+  @for (run of runs; track $index) {
+    @switch (kind(run)) {
+      @case ('strong') {
+        <strong class="font-semibold">{{ text(run) }}</strong>
+      }
+      @case ('muted') {
+        <span class="text-fg-tertiary">{{ text(run) }}</span>
+      }
+      @case ('link') {
+        <a [href]="href(run)" class="text-brand underline underline-offset-4 hover:opacity-80">{{
+          text(run)
+        }}</a>
+      }
+      @default {
+        <ng-container>{{ text(run) }}</ng-container>
+      }
+    }
+  }
 </ng-template>

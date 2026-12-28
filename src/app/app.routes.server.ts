@@ -37,5 +37,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'ai-information', renderMode: RenderMode.Prerender },
   { path: 'blog', renderMode: RenderMode.Prerender },
   { path: 'blog/microsoft-license-enforcement-2025', renderMode: RenderMode.Prerender },
+  { path: 'blog/sfa-and-microsoft-dynamics-365-finance-and-operations', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Server },
 ];

@@ -1,5 +1,8 @@
-// A run of text inside a paragraph or table cell; `strong` is bold, `muted` the grey source note.
-export type BlogArticleInline = string | { strong: string } | { muted: string };
+export type BlogArticleInline =
+  | string
+  | { strong: string }
+  | { muted: string }
+  | { link: { text: string; href: string } };
 
 export interface BlogArticleParagraph {
   kind: 'paragraph';
@@ -11,7 +14,6 @@ export interface BlogArticleList {
   items: string[];
 }
 
-// Callout with a bold lead-in, e.g. "Grace period:".
 export interface BlogArticleQuote {
   kind: 'quote';
   label: string;
@@ -21,14 +23,23 @@ export interface BlogArticleQuote {
 export interface BlogArticleTable {
   kind: 'table';
   head: string[];
-  // Rows of cells; the first cell is the semibold row label, `strong` runs are bold.
   rows: BlogArticleInline[][][];
 }
 
-export type BlogArticleBlock =
-  BlogArticleParagraph | BlogArticleList | BlogArticleQuote | BlogArticleTable;
+export interface BlogArticleImage {
+  kind: 'image';
+  src: string;
+  alt: string;
+  caption?: string;
+}
 
-// Sections sit 48px apart; a section without a title holds a standalone block such as a quote.
+export type BlogArticleBlock =
+  | BlogArticleParagraph
+  | BlogArticleList
+  | BlogArticleQuote
+  | BlogArticleTable
+  | BlogArticleImage;
+
 export interface BlogArticleSection {
   title?: string;
   blocks: BlogArticleBlock[];
