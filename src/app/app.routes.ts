@@ -36,6 +36,7 @@ import { INTEGRATION_SEO } from './features/integration/integration-seo';
 import { NOT_FOUND_CONTENT } from './features/not-found/not-found-content';
 import { AI_INFORMATION_SEO } from './features/ai-information/ai-information-seo';
 import { aiInformationSectionsResolver } from './features/ai-information/ai-information-sections.resolver';
+import { WHAT_IS_ERP_SEO } from './features/blog/what-is-erp/what-is-erp-seo';
 import { SFA_D365_SEO } from './features/blog/sfa-and-microsoft-dynamics-365-finance-and-operations/sfa-and-microsoft-dynamics-365-finance-and-operations-seo';
 
 // Pages are registered once; each language build serves them under its own base href.
@@ -302,6 +303,7 @@ export const routes: Routes = [
     data: {
       seo: {
         description: LICENSE_ENFORCEMENT_2025_SEO.description,
+        rawTitle: true,
         type: 'article',
         image: '/images/blog/license-enforcement-2025-cover.webp',
         imageAlt: LICENSE_ENFORCEMENT_2025_SEO.title,
@@ -318,9 +320,24 @@ export const routes: Routes = [
     data: {
       seo: {
         description: SFA_D365_SEO.description,
+        rawTitle: true,
         type: 'article',
         image: '/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp',
         imageAlt: SFA_D365_SEO.title,
+      } satisfies RouteSeo,
+    },
+  },
+  {
+    path: 'blog/what-is-erp',
+    loadComponent: () => import('./features/blog/what-is-erp/what-is-erp').then((m) => m.WhatIsErp),
+    title: WHAT_IS_ERP_SEO.title,
+    data: {
+      seo: {
+        description: WHAT_IS_ERP_SEO.description,
+        rawTitle: true,
+        type: 'article',
+        image: $localize`:@@blog.imageDir:/images/blog` + '/what-is-erp.webp',
+        imageAlt: WHAT_IS_ERP_SEO.title,
       } satisfies RouteSeo,
     },
   },

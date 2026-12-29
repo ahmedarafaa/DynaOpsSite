@@ -36,6 +36,14 @@ export const BLOG_CONTENT: BlogContent = {
     loadMore: $localize`:@@blog.posts.loadMore:Load more`,
     posts: [
       {
+        title: $localize`:@@blog.whatIsErp.title:What Is ERP? Definition, Components and Examples from Distribution Companies`,
+        excerpt: $localize`:@@blog.whatIsErp.description:A clear guide to ERP: what it means, how it works in a distribution company, its core modules and benefits, and how to choose and implement one.`,
+        date: '2026-12-29',
+        readMinutes: 6,
+        image: { src: `${localizedDir}/what-is-erp.webp`, width: 1676, height: 800 },
+        href: '/blog/what-is-erp',
+      },
+      {
         title: $localize`:@@blog.sfaD365.title:SFA and Microsoft Dynamics 365 Finance and Operations: Understanding the Integration`,
         excerpt: $localize`:@@blog.sfaD365.description:Learn how SFA connects with Microsoft Dynamics 365 Finance and Operations to manage field visits, orders, van sales, and collections.`,
         date: '2026-12-28',
