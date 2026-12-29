@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { AiInformationFaq } from '../ai-information-faq/ai-information-faq';
+import { FaqAccordion } from '../../../../shared/ui/faq-accordion/faq-accordion';
 import type {
   AiInformationLink,
   AiInformationListItem,
@@ -13,7 +13,7 @@ import type {
 @Component({
   selector: 'app-ai-information-body',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, RouterLink, AiInformationFaq],
+  imports: [NgTemplateOutlet, RouterLink, FaqAccordion],
   templateUrl: './ai-information-body.html',
   // Figma stacks the sections 48 / 56 / 72px apart (phone / tablet / desktop).
   host: { class: 'flex flex-col gap-12 md:gap-14 xl:gap-18' },

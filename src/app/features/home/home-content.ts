@@ -1,4 +1,4 @@
-import type { HomeFaqItem } from './components/home-faq/home-faq.model';
+import type { FaqItem } from '../../shared/ui/faq-accordion/faq-accordion.model';
 import type { HomeContent } from './home.model';
 
 // Copy is English here; src/locale/ar/home.json carries the Arabic under the same ids.
@@ -15,7 +15,7 @@ const featureImage = (n: number) => ({
 });
 
 // Figma: General lists every question, Product the first four, Capabilities the last three.
-const FAQ_ITEMS: HomeFaqItem[] = [
+const FAQ_ITEMS: FaqItem[] = [
   {
     question: $localize`:@@home.faq.what.question:What is DynaOps SFA?`,
     answer: $localize`:@@home.faq.what.answer:DynaOps is a Sales Force Automation solution built for Microsoft Dynamics 365 Finance & Operations. It helps field teams manage visits, orders, collections, customer activities and sales execution from one connected platform.`,

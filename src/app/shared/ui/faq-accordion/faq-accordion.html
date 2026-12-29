@@ -17,7 +17,7 @@
             : 'font-medium before:absolute before:inset-0 before:rounded-md'
         "
         [attr.aria-expanded]="open() === i"
-        [attr.aria-controls]="'ai-information-faq-' + i"
+        [attr.aria-controls]="idPrefix() + '-' + i"
         (click)="toggle(i)"
       >
         <span class="flex-1">{{ item.question }}</span>
@@ -36,7 +36,7 @@
     </h3>
     <div
       class="reveal"
-      [id]="'ai-information-faq-' + i"
+      [id]="idPrefix() + '-' + i"
       [class.reveal-open]="open() === i"
       [attr.inert]="open() === i ? null : ''"
     >

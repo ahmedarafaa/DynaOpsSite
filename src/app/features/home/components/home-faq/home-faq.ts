@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { FaqAccordion } from '../../../../shared/ui/faq-accordion/faq-accordion';
 import { HomeHeading } from '../home-heading/home-heading';
 import type { HomeFaqContent } from './home-faq.model';
 
@@ -18,7 +19,7 @@ import type { HomeFaqContent } from './home-faq.model';
 @Component({
   selector: 'app-home-faq',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HomeHeading],
+  imports: [HomeHeading, FaqAccordion],
   templateUrl: './home-faq.html',
   host: { class: 'block' },
 })
@@ -30,8 +31,6 @@ export class HomeFaq {
   private resize?: Animation;
 
   protected readonly categoryId = signal<string | null>(null);
-  protected readonly open = signal<string | null>(null);
-
   protected readonly category = computed(() => {
     const categories = this.content().categories;
     return categories.find((c) => c.id === this.categoryId()) ?? categories[0];
@@ -43,7 +42,6 @@ export class HomeFaq {
     const from = el.getBoundingClientRect().height;
     this.resize?.cancel();
     this.categoryId.set(id);
-    this.open.set(null);
     // Glide from the old list's height to the new one once it has rendered.
     afterNextRender(
       () => {
@@ -61,9 +59,5 @@ export class HomeFaq {
       },
       { injector: this.injector },
     );
-  }
-
-  protected toggle(question: string): void {
-    this.open.set(this.open() === question ? null : question);
   }
 }

@@ -1,4 +1,4 @@
-import type { AiInformationFaqItem } from '../ai-information-faq/ai-information-faq.model';
+import type { FaqItem } from '../../../../shared/ui/faq-accordion/faq-accordion.model';
 
 // A link inside the copy: site routes start with "/", anything else opens in a new tab.
 export interface AiInformationLink {
@@ -30,7 +30,7 @@ export type AiInformationBlock =
   | { kind: 'topic'; text: string }
   | { kind: 'list'; items: AiInformationListItem[] }
   | { kind: 'table'; head: [string, string]; rows: AiInformationTableRow[] }
-  | { kind: 'faq'; items: AiInformationFaqItem[] }
+  | { kind: 'faq'; items: FaqItem[] }
   | { kind: 'offices'; items: AiInformationOffice[] };
 
 // `id` is the anchor the sidebar links to; `nav` is its shorter sidebar label.

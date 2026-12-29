@@ -12,6 +12,9 @@
               <!-- prettier-ignore -->
               <p class="text-body-md text-fg-secondary"><ng-container [ngTemplateOutlet]="runs" [ngTemplateOutletContext]="{ $implicit: block.content }" /></p>
             }
+            @case ('faq') {
+              <app-faq-accordion [items]="block.items" idPrefix="blog-faq" [initialOpen]="0" />
+            }
             @case ('list') {
               <ul role="list" class="flex flex-col gap-2.5">
                 @for (item of block.items; track $index) {
@@ -74,7 +77,6 @@
                 }
               </figure>
             }
-      
           }
         }
       </section>

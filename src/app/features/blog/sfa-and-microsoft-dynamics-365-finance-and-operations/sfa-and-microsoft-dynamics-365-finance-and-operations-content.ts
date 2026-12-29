@@ -1,8 +1,30 @@
 import type { BlogArticlePageContent } from '../components/blog-article-page/blog-article-page.model';
 import { BLOG_CONTENT } from '../blog-content';
+import type { FaqItem } from '../../../shared/ui/faq-accordion/faq-accordion.model';
 
 const coverImage = $localize`:@@blog.sfaD365.cover:/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp`;
-
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: $localize`:@@blog.sfaD365.faq.q1:Does Dynamics 365 Finance and Operations include SFA for representatives?`,
+    answer: $localize`:@@blog.sfaD365.faq.a1:F&O is an ERP system for managing finance, inventory, purchasing, and sales orders. Field representatives usually need an SFA layer connected to it.`,
+  },
+  {
+    question: $localize`:@@blog.sfaD365.faq.q2:How does SFA connect to F&O?`,
+    answer: $localize`:@@blog.sfaD365.faq.a2:It connects through standard Microsoft APIs. It reads customer, price, and inventory data, and sends sales orders and collections.`,
+  },
+  {
+    question: $localize`:@@blog.sfaD365.faq.q3:Is data duplicated between SFA and F&O?`,
+    answer: $localize`:@@blog.sfaD365.faq.a3:With an SFA solution built specifically for F&O, F&O remains the main data source. No parallel customer, price, or inventory records are created.`,
+  },
+  {
+    question: $localize`:@@blog.sfaD365.faq.q4:Can the representative application work offline?`,
+    answer: $localize`:@@blog.sfaD365.faq.a4:Yes, in solutions that support offline mode. Representatives can save visits and orders on the device, then synchronize them with F&O automatically when the connection returns.`,
+  },
+  {
+    question: $localize`:@@blog.sfaD365.faq.q5:Do I need to change my existing F&O system to use SFA?`,
+    answer: $localize`:@@blog.sfaD365.faq.a5:No. F&O stays as it is, and the field application is added on top of it. The goal is to extend the existing system to the sales team.`,
+  },
+];
 export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
   hero: {
     cover: {
@@ -392,54 +414,7 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
     // FAQ
     {
       title: $localize`:@@blog.sfaD365.faq.title:Frequently asked questions about SFA and Dynamics 365`,
-      blocks: [
-        {
-          kind: 'paragraph',
-          content: [
-            {
-              strong: $localize`:@@blog.sfaD365.faq.q1:Does Dynamics 365 Finance and Operations include SFA for representatives?`,
-            },
-            ' ',
-            $localize`:@@blog.sfaD365.faq.a1:F&O is an ERP system for managing finance, inventory, purchasing, and sales orders. Field representatives usually need an SFA layer connected to it.`,
-          ],
-        },
-        {
-          kind: 'paragraph',
-          content: [
-            { strong: $localize`:@@blog.sfaD365.faq.q2:How does SFA connect to F&O?` },
-            ' ',
-            $localize`:@@blog.sfaD365.faq.a2:It connects through standard Microsoft APIs. It reads customer, price, and inventory data, and sends sales orders and collections.`,
-          ],
-        },
-        {
-          kind: 'paragraph',
-          content: [
-            { strong: $localize`:@@blog.sfaD365.faq.q3:Is data duplicated between SFA and F&O?` },
-            ' ',
-            $localize`:@@blog.sfaD365.faq.a3:With an SFA solution built specifically for F&O, F&O remains the main data source. No parallel customer, price, or inventory records are created.`,
-          ],
-        },
-        {
-          kind: 'paragraph',
-          content: [
-            {
-              strong: $localize`:@@blog.sfaD365.faq.q4:Can the representative application work offline?`,
-            },
-            ' ',
-            $localize`:@@blog.sfaD365.faq.a4:Yes, in solutions that support offline mode. Representatives can save visits and orders on the device, then synchronize them with F&O automatically when the connection returns.`,
-          ],
-        },
-        {
-          kind: 'paragraph',
-          content: [
-            {
-              strong: $localize`:@@blog.sfaD365.faq.q5:Do I need to change my existing F&O system to use SFA?`,
-            },
-            ' ',
-            $localize`:@@blog.sfaD365.faq.a5:No. F&O stays as it is, and the field application is added on top of it. The goal is to extend the existing system to the sales team.`,
-          ],
-        },
-      ],
+      blocks: [{ kind: 'faq', items: FAQ_ITEMS }],
     },
   ],
 

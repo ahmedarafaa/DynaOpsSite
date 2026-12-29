@@ -1,12 +1,16 @@
+import type { FaqItem } from '../../../../shared/ui/faq-accordion/faq-accordion.model';
+
 export type BlogArticleInline =
-  | string
-  | { strong: string }
-  | { muted: string }
-  | { link: { text: string; href: string } };
+  string | { strong: string } | { muted: string } | { link: { text: string; href: string } };
 
 export interface BlogArticleParagraph {
   kind: 'paragraph';
   content: BlogArticleInline[];
+}
+
+export interface BlogArticleFaq {
+  kind: 'faq';
+  items: FaqItem[];
 }
 
 export interface BlogArticleList {
@@ -38,7 +42,8 @@ export type BlogArticleBlock =
   | BlogArticleList
   | BlogArticleQuote
   | BlogArticleTable
-  | BlogArticleImage;
+  | BlogArticleImage
+  | BlogArticleFaq;
 
 export interface BlogArticleSection {
   title?: string;
