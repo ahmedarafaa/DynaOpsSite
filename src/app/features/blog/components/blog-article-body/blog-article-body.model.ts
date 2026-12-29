@@ -13,6 +13,12 @@ export interface BlogArticleFaq {
   items: FaqItem[];
 }
 
+// An h3 inside a section.
+export interface BlogArticleHeading {
+  kind: 'heading';
+  text: string;
+}
+
 export interface BlogArticleList {
   kind: 'list';
   items: string[];
@@ -39,6 +45,7 @@ export interface BlogArticleImage {
 
 export type BlogArticleBlock =
   | BlogArticleParagraph
+  | BlogArticleHeading
   | BlogArticleList
   | BlogArticleQuote
   | BlogArticleTable

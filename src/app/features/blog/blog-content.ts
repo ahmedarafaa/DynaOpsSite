@@ -36,6 +36,18 @@ export const BLOG_CONTENT: BlogContent = {
     loadMore: $localize`:@@blog.posts.loadMore:Load more`,
     posts: [
       {
+        title: $localize`:@@blog.sfaD365.title:SFA and Microsoft Dynamics 365 Finance and Operations: Understanding the Integration`,
+        excerpt: $localize`:@@blog.sfaD365.description:Learn how SFA connects with Microsoft Dynamics 365 Finance and Operations to manage field visits, orders, van sales, and collections.`,
+        date: '2026-12-28',
+        readMinutes: 8,
+        image: {
+          src: $localize`:@@blog.sfaD365.cover:/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp`,
+          width: 1676,
+          height: 800,
+        },
+        href: '/blog/sfa-and-microsoft-dynamics-365-finance-and-operations',
+      },
+      {
         title: $localize`:@@blog.post.compliance-handbook.title:The Ultimate Dynamics 365 License-Compliance Handbook (2025 Edition)`,
         excerpt: $localize`:@@blog.post.compliance-handbook.excerpt:This handbook explains Microsoft’s new Dynamics 365 license enforcement and the critical deadline.`,
         date: '2026-10-10',

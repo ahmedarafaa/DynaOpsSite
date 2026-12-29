@@ -6,11 +6,14 @@
         @if (section.title; as title) {
           <h2 class="text-h3 md:text-h2">{{ title }}</h2>
         }
-        @for (block of section.blocks; track $index) {
+        @for (block of section.blocks; track $index; let first = $first) {
           @switch (block.kind) {
             @case ('paragraph') {
               <!-- prettier-ignore -->
               <p class="text-body-md text-fg-secondary"><ng-container [ngTemplateOutlet]="runs" [ngTemplateOutletContext]="{ $implicit: block.content }" /></p>
+            }
+            @case ('heading') {
+              <h3 class="text-h4 md:text-h3" [class.mt-7]="!first">{{ block.text }}</h3>
             }
             @case ('faq') {
               <app-faq-accordion [items]="block.items" idPrefix="blog-faq" [initialOpen]="0" />
@@ -95,9 +98,20 @@
         <span class="text-fg-tertiary">{{ text(run) }}</span>
       }
       @case ('link') {
-        <a [href]="href(run)" class="text-brand underline underline-offset-4 hover:opacity-80">{{
-          text(run)
-        }}</a>
+        @if (internal(href(run))) {
+          <a [routerLink]="href(run)" class="rounded-sm text-fg-brand hover:underline">{{
+            text(run)
+          }}</a>
+        } @else {
+          <a
+            [href]="href(run)"
+            target="_blank"
+            rel="noopener"
+            dir="auto"
+            class="rounded-sm text-fg-brand hover:underline"
+            >{{ text(run) }}</a
+          >
+        }
       }
       @default {
         <ng-container>{{ text(run) }}</ng-container>

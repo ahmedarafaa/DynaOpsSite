@@ -1,8 +1,12 @@
-import type { BlogArticlePageContent } from '../components/blog-article-page/blog-article-page.model';
-import { BLOG_CONTENT } from '../blog-content';
 import type { FaqItem } from '../../../shared/ui/faq-accordion/faq-accordion.model';
+import { BLOG_CONTENT } from '../blog-content';
+import type { BlogArticlePageContent } from '../components/blog-article-page/blog-article-page.model';
 
-const coverImage = $localize`:@@blog.sfaD365.cover:/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp`;
+// Copy is English here; src/locale/ar/blog.json carries the Arabic under the same ids.
+// Title, summary, date and cover come from this post's Blog page card so the two stay in sync.
+const href = '/blog/sfa-and-microsoft-dynamics-365-finance-and-operations';
+const post = BLOG_CONTENT.posts.posts.find((p) => p.href === href)!;
+
 const FAQ_ITEMS: FaqItem[] = [
   {
     question: $localize`:@@blog.sfaD365.faq.q1:Does Dynamics 365 Finance and Operations include SFA for representatives?`,
@@ -27,20 +31,14 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
   hero: {
-    cover: {
-      src: coverImage,
-      width: 1676,
-      height: 600,
-    },
-    title: $localize`:@@blog.sfaD365.title:SFA and Microsoft Dynamics 365 Finance and Operations: Understanding the Integration`,
-    description: $localize`:@@blog.sfaD365.description:Learn how SFA connects with Microsoft Dynamics 365 Finance and Operations to manage field visits, orders, van sales, and collections.`,
+    cover: post.image,
+    title: post.title,
+    description: post.excerpt,
     author: 'Dyna Systems',
-    date: '2026-12-28',
-    readMinutes: 8,
+    date: post.date,
+    readMinutes: post.readMinutes,
   },
-
   body: [
-    // Introduction and quick summary
     {
       blocks: [
         {
@@ -63,7 +61,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // What is Dynamics 365 Finance and Operations?
     {
       title: $localize`:@@blog.sfaD365.section1:What is Dynamics 365 Finance and Operations?`,
       blocks: [
@@ -90,7 +87,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Does F&O include SFA?
     {
       title: $localize`:@@blog.sfaD365.section2:Does F&O include SFA for field representatives?`,
       blocks: [
@@ -148,16 +144,9 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
             ],
           ],
         },
-        {
-          kind: 'image',
-          src: '/images/blog/sfa-d365-data-flow.webp',
-          alt: $localize`:@@blog.sfaD365.image.alt:Data flow between Microsoft Dynamics 365 Finance and Operations and the field representative application`,
-          caption: $localize`:@@blog.sfaD365.image.caption:Figure 1: Data journey between F&O and the representative application.`,
-        },
       ],
     },
 
-    // How integration works
     {
       title: $localize`:@@blog.sfaD365.section3:How does SFA integration with F&O work?`,
       blocks: [
@@ -174,12 +163,8 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
           ],
         },
         {
-          kind: 'paragraph',
-          content: [
-            {
-              strong: $localize`:@@blog.sfaD365.section3.dataTitle:What data moves between the two systems?`,
-            },
-          ],
+          kind: 'heading',
+          text: $localize`:@@blog.sfaD365.section3.dataTitle:What data moves between the two systems?`,
         },
         {
           kind: 'list',
@@ -190,12 +175,8 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
           ],
         },
         {
-          kind: 'paragraph',
-          content: [
-            {
-              strong: $localize`:@@blog.sfaD365.section3.rolesTitle:What changes for each role in the company?`,
-            },
-          ],
+          kind: 'heading',
+          text: $localize`:@@blog.sfaD365.section3.rolesTitle:What changes for each role in the company?`,
         },
         {
           kind: 'paragraph',
@@ -206,7 +187,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Approval workflows
     {
       title: $localize`:@@blog.sfaD365.section4:Why do you need approvals before posting transactions?`,
       blocks: [
@@ -218,7 +198,7 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
             {
               link: {
                 text: $localize`:@@blog.sfaD365.workflowLink:configurable approval workflow`,
-                href: 'https://dynaops365.com/ar/features/workflow-approvals',
+                href: '/features/workflow-approvals',
               },
             },
             ' ',
@@ -228,7 +208,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Offline mode
     {
       title: $localize`:@@blog.sfaD365.section5:Can field representatives work without an internet connection?`,
       blocks: [
@@ -240,7 +219,7 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
             {
               link: {
                 text: $localize`:@@blog.sfaD365.offlineLink:offline mode`,
-                href: 'https://dynaops365.com/ar/features/offline-mode',
+                href: '/features/offline-mode',
               },
             },
             '.',
@@ -249,7 +228,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Dynamics 365 Sales vs field SFA
     {
       title: $localize`:@@blog.sfaD365.section6:What is the difference between Dynamics 365 Sales and field SFA?`,
       blocks: [
@@ -276,7 +254,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Integration approaches
     {
       title: $localize`:@@blog.sfaD365.section7:What are the options for covering field sales work with F&O?`,
       blocks: [
@@ -322,7 +299,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Common mistakes
     {
       title: $localize`:@@blog.sfaD365.section8:What are common mistakes when connecting SFA to an ERP?`,
       blocks: [
@@ -340,7 +316,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // Questions to ask before choosing
     {
       title: $localize`:@@blog.sfaD365.section9:What should you ask before choosing an SFA solution for Dynamics?`,
       blocks: [
@@ -359,7 +334,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // DynaOps365
     {
       title: $localize`:@@blog.sfaD365.section10:How does DynaOps365 connect field sales with F&O?`,
       blocks: [
@@ -387,7 +361,7 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
             {
               link: {
                 text: $localize`:@@blog.sfaD365.integrationLink:Dynamics 365 F&O integration page`,
-                href: 'https://dynaops365.com/ar/integration',
+                href: '/integration',
               },
             },
             '.',
@@ -403,7 +377,7 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
             {
               link: {
                 text: $localize`:@@blog.sfaD365.demoLink:Book a demo`,
-                href: 'https://dynaops365.com/ar/demo',
+                href: '/demo',
               },
             },
           ],
@@ -411,7 +385,6 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
       ],
     },
 
-    // FAQ
     {
       title: $localize`:@@blog.sfaD365.faq.title:Frequently asked questions about SFA and Dynamics 365`,
       blocks: [{ kind: 'faq', items: FAQ_ITEMS }],
@@ -419,8 +392,8 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
   ],
 
   related: {
-    title: $localize`:@@blog.sfaD365.related.title:Related Articles`,
-    posts: BLOG_CONTENT.posts.posts,
+    title: $localize`:@@blog.related.title:Related articles`,
+    posts: BLOG_CONTENT.posts.posts.filter((p) => p.href !== href),
   },
 
   footerCta: BLOG_CONTENT.footerCta,

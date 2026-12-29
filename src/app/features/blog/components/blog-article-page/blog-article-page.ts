@@ -9,7 +9,7 @@ import {
 import { RouterLink } from '@angular/router';
 
 import { LanguageService } from '../../../../core/i18n/language';
-import { articleSchema } from '../../../../core/seo/schemas';
+import { articleSchema, faqSchema } from '../../../../core/seo/schemas';
 import { StructuredDataService } from '../../../../core/seo/structured-data';
 import { FooterCta } from '../../../../layout/footer/footer-cta.directive';
 import { Button } from '../../../../shared/ui/button/button';
@@ -43,12 +43,15 @@ export class BlogArticlePage {
     const structuredData = inject(StructuredDataService);
     const language = inject(LanguageService);
     effect(() => {
-      const { cover, title, description, author, date } = this.content().hero;
+      const { hero, body } = this.content();
+      const { cover, title, description, author, date } = hero;
+      const faqs = body.flatMap((s) => s.blocks).flatMap((b) => (b.kind === 'faq' ? b.items : []));
       structuredData.set('page', [
         articleSchema(
           { path: language.path(), title, description, image: cover.src, author, date },
           language.lang,
         ),
+        ...(faqs.length ? [faqSchema(faqs)] : []),
       ]);
     });
     inject(DestroyRef).onDestroy(() => structuredData.remove('page'));
