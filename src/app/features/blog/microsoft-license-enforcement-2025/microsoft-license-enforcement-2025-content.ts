@@ -1,4 +1,4 @@
-import { BLOG_CONTENT } from '../blog-content';
+import { BLOG_CONTENT, latestPosts } from '../blog-content';
 import type { BlogArticlePageContent } from '../components/blog-article-page/blog-article-page.model';
 
 // Copy is English here; src/locale/ar/blog.json carries the Arabic under the same ids.
@@ -140,7 +140,7 @@ export const LICENSE_ENFORCEMENT_2025_CONTENT: BlogArticlePageContent = {
   ],
   related: {
     title: $localize`:@@blog.related.title:Related articles`,
-    posts: BLOG_CONTENT.posts.posts,
+    posts: latestPosts(),
   },
   footerCta: BLOG_CONTENT.footerCta,
 };

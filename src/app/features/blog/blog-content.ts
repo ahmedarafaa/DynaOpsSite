@@ -1,5 +1,6 @@
 import { CUSTOMER_MANAGEMENT_CONTENT } from '../features/customer-management/customer-management-content';
 import type { BlogContent } from './blog.model';
+import type { BlogPost } from './components/blog-post-card/blog-post-card.model';
 
 // Copy is English here; src/locale/ar/blog.json carries the Arabic under the same ids.
 // The featured cover mirrors its logos in Arabic, so their folder is localized like the copy.
@@ -75,32 +76,6 @@ export const BLOG_CONTENT: BlogContent = {
         },
         href: '/blog/sfa-and-microsoft-dynamics-365-finance-and-operations',
       },
-      {
-        title: $localize`:@@blog.post.compliance-handbook.title:The Ultimate Dynamics 365 License-Compliance Handbook (2025 Edition)`,
-        excerpt: $localize`:@@blog.post.compliance-handbook.excerpt:This handbook explains Microsoft’s new Dynamics 365 license enforcement and the critical deadline.`,
-        date: '2026-10-10',
-        readMinutes: 8,
-        image: {
-          src: `${dir}/license-compliance-handbook-bg.webp`,
-          width: 758,
-          height: 400,
-          logo: { src: `${dir}/logo-dynaops365.svg`, width: 241, height: 64 },
-        },
-      },
-      {
-        title: $localize`:@@blog.post.license-validation.title:Your Step-by-Step Guide to Dynamics 365 User License Validation`,
-        excerpt: $localize`:@@blog.post.license-validation.excerpt:A major operational shift is underway for businesses using Dynamics 365, as Microsoft begins enforcing user license validation.`,
-        date: '2026-10-01',
-        readMinutes: 6,
-        image: { src: `${dir}/user-license-validation.webp`, width: 758, height: 400 },
-      },
-      {
-        title: $localize`:@@blog.post.grace-period.title:What Happens When the D365 Grace Period Ends?`,
-        excerpt: $localize`:@@blog.post.grace-period.excerpt:This guide explains the Dynamics 365 license grace period and the consequences of inaction.`,
-        date: '2026-09-24',
-        readMinutes: 7,
-        image: { src: `${dir}/grace-period-ends.webp`, width: 758, height: 400 },
-      },
     ],
   },
   footerCta: {
@@ -111,3 +86,11 @@ export const BLOG_CONTENT: BlogContent = {
     image: CUSTOMER_MANAGEMENT_CONTENT.footerCta.image,
   },
 };
+
+// "Related articles" of an article: the three newest posts, leaving out the article itself.
+export function latestPosts(currentHref?: string): BlogPost[] {
+  return BLOG_CONTENT.posts.posts
+    .filter((p) => p.href !== currentHref)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+}

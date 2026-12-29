@@ -1,5 +1,5 @@
 import type { FaqItem } from '../../../shared/ui/faq-accordion/faq-accordion.model';
-import { BLOG_CONTENT } from '../blog-content';
+import { BLOG_CONTENT, latestPosts } from '../blog-content';
 import type { BlogArticlePageContent } from '../components/blog-article-page/blog-article-page.model';
 
 // Copy is English here; src/locale/ar/blog.json carries the Arabic under the same ids.
@@ -405,7 +405,7 @@ export const INVENTORY_SYSTEMS_ARTICLE_CONTENT: BlogArticlePageContent = {
   ],
   related: {
     title: $localize`:@@blog.related.title:Related articles`,
-    posts: BLOG_CONTENT.posts.posts.filter((p) => p.href !== href),
+    posts: latestPosts(href),
   },
   footerCta: BLOG_CONTENT.footerCta,
 };

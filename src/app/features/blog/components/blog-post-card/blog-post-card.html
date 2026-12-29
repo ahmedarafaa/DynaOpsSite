@@ -1,9 +1,11 @@
 @let p = post();
 
+<!-- The cover box takes the image's own ratio, so no width crops it. -->
 <!-- Figma hover (300ms ease-out): a cover logo grows 16% and the title is underlined. -->
-<article class="group relative flex flex-col gap-6 md:max-xl:flex-row">
+<article class="group relative flex flex-col gap-6 md:max-xl:flex-row md:max-xl:items-start">
   <div
-    class="relative h-50 w-full overflow-hidden rounded-cover border border-line md:max-xl:w-auto md:max-xl:min-w-0 md:max-xl:flex-1"
+    [style.aspect-ratio]="p.image.width + ' / ' + p.image.height"
+    class="relative w-full overflow-hidden rounded-cover border border-line md:max-xl:w-auto md:max-xl:min-w-0 md:max-xl:flex-1"
   >
     <img
       [src]="p.image.src"
