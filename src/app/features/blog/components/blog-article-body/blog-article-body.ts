@@ -29,6 +29,10 @@ export class BlogArticleBody {
     return 'link';
   }
 
+  protected runsOf(item: string | BlogArticleInline[]): BlogArticleInline[] {
+    return typeof item === 'string' ? [item] : item;
+  }
+
   protected href(run: BlogArticleInline): string {
     return typeof run === 'object' && 'link' in run ? run.link.href : '';
   }

@@ -36,6 +36,8 @@ import { INTEGRATION_SEO } from './features/integration/integration-seo';
 import { NOT_FOUND_CONTENT } from './features/not-found/not-found-content';
 import { AI_INFORMATION_SEO } from './features/ai-information/ai-information-seo';
 import { aiInformationSectionsResolver } from './features/ai-information/ai-information-sections.resolver';
+import { INVENTORY_SYSTEMS_SEO } from './features/blog/periodic-vs-perpetual-inventory/periodic-vs-perpetual-inventory-seo';
+import { WHAT_IS_CRM_SEO } from './features/blog/what-is-crm/what-is-crm-seo';
 import { WHAT_IS_ERP_SEO } from './features/blog/what-is-erp/what-is-erp-seo';
 import { SFA_D365_SEO } from './features/blog/sfa-and-microsoft-dynamics-365-finance-and-operations/sfa-and-microsoft-dynamics-365-finance-and-operations-seo';
 
@@ -322,7 +324,9 @@ export const routes: Routes = [
         description: SFA_D365_SEO.description,
         rawTitle: true,
         type: 'article',
-        image: '/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp',
+        image:
+          $localize`:@@blog.imageDir:/images/blog` +
+          '/sfa-and-microsoft-dynamics-365-finance-and-operations.webp',
         imageAlt: SFA_D365_SEO.title,
       } satisfies RouteSeo,
     },
@@ -338,6 +342,39 @@ export const routes: Routes = [
         type: 'article',
         image: $localize`:@@blog.imageDir:/images/blog` + '/what-is-erp.webp',
         imageAlt: WHAT_IS_ERP_SEO.title,
+      } satisfies RouteSeo,
+    },
+  },
+  {
+    path: 'blog/periodic-vs-perpetual-inventory',
+    loadComponent: () =>
+      import('./features/blog/periodic-vs-perpetual-inventory/periodic-vs-perpetual-inventory').then(
+        (m) => m.PeriodicVsPerpetualInventory,
+      ),
+    title: INVENTORY_SYSTEMS_SEO.title,
+    data: {
+      seo: {
+        description: INVENTORY_SYSTEMS_SEO.description,
+        rawTitle: true,
+        type: 'article',
+        image:
+          $localize`:@@blog.imageDir:/images/blog` +
+          '/periodic-and-perpetual-inventory-systems.webp',
+        imageAlt: INVENTORY_SYSTEMS_SEO.title,
+      } satisfies RouteSeo,
+    },
+  },
+  {
+    path: 'blog/what-is-crm',
+    loadComponent: () => import('./features/blog/what-is-crm/what-is-crm').then((m) => m.WhatIsCrm),
+    title: WHAT_IS_CRM_SEO.title,
+    data: {
+      seo: {
+        description: WHAT_IS_CRM_SEO.description,
+        rawTitle: true,
+        type: 'article',
+        image: $localize`:@@blog.imageDir:/images/blog` + '/what-is-crm.webp',
+        imageAlt: WHAT_IS_CRM_SEO.title,
       } satisfies RouteSeo,
     },
   },

@@ -36,6 +36,26 @@ export const BLOG_CONTENT: BlogContent = {
     loadMore: $localize`:@@blog.posts.loadMore:Load more`,
     posts: [
       {
+        title: $localize`:@@blog.whatIsCrm.title:What Is CRM? Definition, Types, Benefits and Drawbacks`,
+        excerpt: $localize`:@@blog.whatIsCrm.description:A simple guide to CRM: what it does, its types, benefits and drawbacks, how it differs from ERP and SFA, and when it is not enough on its own for a distribution company.`,
+        date: '2026-12-29',
+        readMinutes: 5,
+        image: { src: `${localizedDir}/what-is-crm.webp`, width: 1676, height: 800 },
+        href: '/blog/what-is-crm',
+      },
+      {
+        title: $localize`:@@blog.inventorySystems.title:Periodic vs Perpetual Inventory: Comparison Table and Pros and Cons of Each System`,
+        excerpt: $localize`:@@blog.inventorySystems.description:A practical guide to periodic and perpetual inventory: how each system works, its accounting entries, a worked example, and which suits distribution companies.`,
+        date: '2026-12-29',
+        readMinutes: 6,
+        image: {
+          src: `${localizedDir}/periodic-and-perpetual-inventory-systems.webp`,
+          width: 1676,
+          height: 800,
+        },
+        href: '/blog/periodic-vs-perpetual-inventory',
+      },
+      {
         title: $localize`:@@blog.whatIsErp.title:What Is ERP? Definition, Components and Examples from Distribution Companies`,
         excerpt: $localize`:@@blog.whatIsErp.description:A clear guide to ERP: what it means, how it works in a distribution company, its core modules and benefits, and how to choose and implement one.`,
         date: '2026-12-29',
@@ -49,7 +69,7 @@ export const BLOG_CONTENT: BlogContent = {
         date: '2026-12-28',
         readMinutes: 8,
         image: {
-          src: $localize`:@@blog.sfaD365.cover:/images/blog/sfa-and-microsoft-dynamics-365-finance-and-operations.webp`,
+          src: `${localizedDir}/sfa-and-microsoft-dynamics-365-finance-and-operations.webp`,
           width: 1676,
           height: 800,
         },

@@ -19,9 +19,10 @@ export interface BlogArticleHeading {
   text: string;
 }
 
+// An item is plain text, or runs when it needs bold or links like a paragraph.
 export interface BlogArticleList {
   kind: 'list';
-  items: string[];
+  items: (string | BlogArticleInline[])[];
 }
 
 export interface BlogArticleQuote {

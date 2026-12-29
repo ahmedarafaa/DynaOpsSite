@@ -98,12 +98,36 @@ export const WHAT_IS_ERP_ARTICLE_CONTENT: BlogArticlePageContent = {
         {
           kind: 'list',
           items: [
-            $localize`:@@blog.whatIsErp.modules.l1:Finance and accounting: journal entries, receivables and payables, invoices, and financial reports.`,
-            $localize`:@@blog.whatIsErp.modules.l2:Inventory and warehouses: balances, movements, stock counts, and transfers between warehouses.`,
-            $localize`:@@blog.whatIsErp.modules.l3:Purchasing: purchase requests, suppliers, and goods receipt.`,
-            $localize`:@@blog.whatIsErp.modules.l4:Sales: quotations, sales orders, pricing, and customer-specific prices.`,
-            $localize`:@@blog.whatIsErp.modules.l5:Human resources: employee records, payroll, and attendance.`,
-            $localize`:@@blog.whatIsErp.modules.l6:Manufacturing: production orders, bills of materials, and batch costing, needed only by manufacturers.`,
+            [
+              { strong: $localize`:@@blog.whatIsErp.modules.l1.label:Finance and accounting:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.modules.l1:Journal entries, receivables and payables, invoices, and financial reports.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.modules.l2.label:Inventory and warehouses:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.modules.l2:Balances, movements, stock counts, and transfers between warehouses.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.modules.l3.label:Purchasing:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.modules.l3:Purchase requests, suppliers, and goods receipt.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.modules.l4.label:Sales:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.modules.l4:Quotations, sales orders, pricing, and customer-specific prices.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.modules.l5.label:Human resources:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.modules.l5:Employee records, payroll, and attendance.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.modules.l6.label:Manufacturing:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.modules.l6:Production orders, bills of materials, and batch costing, needed only by manufacturers.`,
+            ],
           ],
         },
       ],
@@ -114,12 +138,36 @@ export const WHAT_IS_ERP_ARTICLE_CONTENT: BlogArticlePageContent = {
         {
           kind: 'list',
           items: [
-            $localize`:@@blog.whatIsErp.benefits.l1:One source of data: sales, inventory, and accounting figures match because they come from one database.`,
-            $localize`:@@blog.whatIsErp.benefits.l2:Less duplicate entry: an order is recorded once and its data moves between departments.`,
-            $localize`:@@blog.whatIsErp.benefits.l3:Timely reports: management sees sales, inventory, and receivables without waiting for files to be compiled.`,
-            $localize`:@@blog.whatIsErp.benefits.l4:Control and permissions: each user has their own permissions, and sensitive operations can require approval.`,
-            $localize`:@@blog.whatIsErp.benefits.l5:Compliance: many systems support the e-invoicing and tax requirements in your country.`,
-            $localize`:@@blog.whatIsErp.benefits.l6:Room to grow: you add modules or branches without building a new system.`,
+            [
+              { strong: $localize`:@@blog.whatIsErp.benefits.l1.label:One source of data:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.benefits.l1:Sales, inventory, and accounting figures match because they come from one database.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.benefits.l2.label:Less duplicate entry:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.benefits.l2:An order is recorded once and its data moves between departments.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.benefits.l3.label:Timely reports:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.benefits.l3:Management sees sales, inventory, and receivables without waiting for files to be compiled.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.benefits.l4.label:Control and permissions:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.benefits.l4:Each user has their own permissions, and sensitive operations can require approval.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.benefits.l5.label:Compliance:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.benefits.l5:Many systems support the e-invoicing and tax requirements in your country.`,
+            ],
+            [
+              { strong: $localize`:@@blog.whatIsErp.benefits.l6.label:Room to grow:` },
+              ' ',
+              $localize`:@@blog.whatIsErp.benefits.l6:You add modules or branches without building a new system.`,
+            ],
           ],
         },
       ],

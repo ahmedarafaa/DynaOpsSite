@@ -42,5 +42,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
   },
   { path: 'blog/what-is-erp', renderMode: RenderMode.Prerender },
+  { path: 'blog/periodic-vs-perpetual-inventory', renderMode: RenderMode.Prerender },
+  { path: 'blog/what-is-crm', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Server },
 ];

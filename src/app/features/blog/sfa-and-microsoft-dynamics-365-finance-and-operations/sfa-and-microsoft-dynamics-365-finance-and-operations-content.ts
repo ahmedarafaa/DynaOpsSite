@@ -49,11 +49,24 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
             $localize`:@@blog.sfaD365.intro.text:Dynamics 365 Finance and Operations is the ERP that manages accounts, inventory, purchasing, and sales orders. SFA is the field layer representatives use to record visits, orders, van sales, and collections. F&O remains the main data source, while SFA transfers field activity into it without entering the same data twice.`,
           ],
         },
+      ],
+    },
+    {
+      title: $localize`:@@blog.sfaD365.summary.title:Quick summary`,
+      blocks: [
         {
           kind: 'list',
           items: [
-            $localize`:@@blog.sfaD365.summary1:F&O is the ERP system that manages the company's official records: customers, items, prices, inventory, invoices, and accounts.`,
-            $localize`:@@blog.sfaD365.summary2:SFA is the field application representatives use for visit plans, orders, van sales, and collections.`,
+            [
+              { strong: 'F&O' },
+              ' ',
+              $localize`:@@blog.sfaD365.summary1:is the ERP system that manages the company's official records: customers, items, prices, inventory, invoices, and accounts.`,
+            ],
+            [
+              { strong: 'SFA' },
+              ' ',
+              $localize`:@@blog.sfaD365.summary2:is the field application representatives use for visit plans, orders, van sales, and collections.`,
+            ],
             $localize`:@@blog.sfaD365.summary3:Good integration gives both systems one source of data: no duplicate database and no repeated manual entry.`,
             $localize`:@@blog.sfaD365.summary4:Choose an SFA solution built on standard Microsoft interfaces, with offline support and approval workflows.`,
           ],
@@ -97,9 +110,10 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
           ],
         },
         {
-          kind: 'quote',
-          label: $localize`:@@blog.sfaD365.rule.label:The simple rule`,
-          text: $localize`:@@blog.sfaD365.rule.text:Keep official records in F&O, and manage the representative's daily field work in SFA. The table below compares the role of each system:`,
+          kind: 'paragraph',
+          content: [
+            $localize`:@@blog.sfaD365.rule.text:The simple rule for dividing the roles: keep official records in F&O, and manage the representative's daily field work in SFA. The table below compares the role of each system:`,
+          ],
         },
         {
           kind: 'table',
@@ -169,9 +183,21 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
         {
           kind: 'list',
           items: [
-            $localize`:@@blog.sfaD365.section3.l1:From F&O to SFA: customer accounts, items, customer-specific prices, and available inventory.`,
-            $localize`:@@blog.sfaD365.section3.l2:From SFA to F&O: sales orders and collections created by the representative in the field.`,
-            $localize`:@@blog.sfaD365.section3.l3:Between the systems: approvals for orders, discounts, and returns before the transaction is completed.`,
+            [
+              { strong: $localize`:@@blog.sfaD365.section3.l1.label:From F&O to SFA:` },
+              ' ',
+              $localize`:@@blog.sfaD365.section3.l1:customer accounts, items, customer-specific prices, and available inventory.`,
+            ],
+            [
+              { strong: $localize`:@@blog.sfaD365.section3.l2.label:From SFA to F&O:` },
+              ' ',
+              $localize`:@@blog.sfaD365.section3.l2:sales orders and collections created by the representative in the field.`,
+            ],
+            [
+              { strong: $localize`:@@blog.sfaD365.section3.l3.label:Between the systems:` },
+              ' ',
+              $localize`:@@blog.sfaD365.section3.l3:approvals for orders, discounts, and returns before the transaction is completed.`,
+            ],
           ],
         },
         {
@@ -346,11 +372,56 @@ export const SFA_D365_ARTICLE_CONTENT: BlogArticlePageContent = {
         {
           kind: 'list',
           items: [
-            $localize`:@@blog.sfaD365.feature.visitPlanning:Visit planning and comparison of planned versus completed visits.`,
-            $localize`:@@blog.sfaD365.feature.salesOrders:Sales order management using customer-specific prices and available inventory.`,
-            $localize`:@@blog.sfaD365.feature.vanSales:Van sales with separate inventory for each vehicle.`,
-            $localize`:@@blog.sfaD365.feature.collections:Collections and invoice settlement during the visit.`,
-            $localize`:@@blog.sfaD365.feature.gps:GPS tracking to record arrival and departure at customer locations.`,
+            [
+              {
+                link: {
+                  text: $localize`:@@blog.sfaD365.feature.visitPlanning.link:Visit planning`,
+                  href: '/features/visit-planning',
+                },
+              },
+              ' ',
+              $localize`:@@blog.sfaD365.feature.visitPlanning:and comparison of planned versus completed visits.`,
+            ],
+            [
+              {
+                link: {
+                  text: $localize`:@@blog.sfaD365.feature.salesOrders.link:Sales order management`,
+                  href: '/features/sales-order-management',
+                },
+              },
+              ' ',
+              $localize`:@@blog.sfaD365.feature.salesOrders:using customer-specific prices and available inventory.`,
+            ],
+            [
+              {
+                link: {
+                  text: $localize`:@@blog.sfaD365.feature.vanSales.link:Van sales`,
+                  href: '/features/van-sales',
+                },
+              },
+              ' ',
+              $localize`:@@blog.sfaD365.feature.vanSales:with separate inventory for each vehicle.`,
+            ],
+            [
+              {
+                link: {
+                  text: $localize`:@@blog.sfaD365.feature.collections.link:Collections`,
+                  href: '/features/collections-management',
+                },
+              },
+              ' ',
+              $localize`:@@blog.sfaD365.feature.collections:and invoice settlement during the visit.`,
+            ],
+            [
+              {
+                link: {
+                  text: $localize`:@@blog.sfaD365.feature.gps.link:GPS tracking`,
+                  href: '/features/gps-tracking',
+                },
+              },
+              ' ',
+              $localize`:@@blog.sfaD365.feature.gps:to record arrival and departure at customer locations.`,
+            ],
           ],
         },
         {
